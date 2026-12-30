@@ -6,6 +6,13 @@ A drawing and guessing game for two people on two phones, in two languages. One 
 
 It runs on AWS with no servers to look after: one Lambda function, two API Gateway endpoints and one DynamoDB table, all described by a single CloudFormation template. An idle deployment costs nothing.
 
+<p align="center">
+  <img src="docs/images/draw.png" width="260" alt="The artist's phone: the prompt, a timer, a ten-colour palette and a sketch of a snail passing a queue of cars">
+  <img src="docs/images/guess.png" width="260" alt="The guesser's phone: the same sketch, a cat's comment and ten answer choices in English and Thai">
+  <img src="docs/images/gallery.png" width="260" alt="The end-of-match gallery: two finished drawings with their scores">
+</p>
+<p align="center"><sub>The artist's phone, the guesser's phone and the end-of-match gallery, from a local match between the two stand-in players. A script drew these sketches for the screenshots.</sub></p>
+
 ## Contents
 
 - [How a match works](#how-a-match-works)
