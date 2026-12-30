@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-import os, secrets, sys, webbrowser
+"""Play on this computer only. Nothing is deployed and nothing leaves the machine.
+
+Starts a small local server and opens the host's view in your browser. Control-C stops it.
+There is no AI judge here, so drawings are scored on the two players' ratings alone.
+"""
+import atexit, os, secrets, shutil, sys, webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import personal
-# Runs from this folder, or from a copy with your own names if you keep any outside the repository.
-home = personal.workdir()
+import build, personal
+# The server expects its modules and data side by side, as in the deployed function,
+# so it runs from a temporary folder laid out that way, with your own names if you keep any.
+print(personal.describe())
+home = build.stage()
+atexit.register(shutil.rmtree, home, ignore_errors=True)
 os.chdir(home)
 sys.path.insert(0, str(home))
 os.environ.pop('TABLE', None)

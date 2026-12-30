@@ -1,4 +1,4 @@
-"""Checks for the Fast Words test. Run from this folder: python3 test.py"""
+"""Checks for the Fast Words test. Run: python3 experiments/fastwords/test.py"""
 import json,os,re
 os.environ.pop('TABLE',None)
 os.environ['KEY_A']='a'*32;os.environ['KEY_B']='b'*32

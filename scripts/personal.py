@@ -1,22 +1,26 @@
+#!/usr/bin/env python3
 """Keeps personal details out of the repository.
 
 The source ships with stand-in player names and no private jokes. Your own live in a
 folder outside the repository and are applied when the game is built or run locally.
 
   ~/.doubletake-duo/players.json     the names to use in place of the stand-ins
-  ~/.doubletake-duo/lines.json       single lines to swap: {"file": {"text here": "your text"}}
-  ~/.doubletake-duo/private/<file>   replaces the repository file of the same name
+  ~/.doubletake-duo/lines.json       single lines to swap: {"path": {"text here": "your text"}}
+  ~/.doubletake-duo/private/<path>   replaces the repository file at the same path
 
+Paths are relative to the top of the repository, for example server/keepsakes.py.
 Set DRAWATHON_PRIVATE to use another folder. With nothing there, the game is built
 exactly as the repository has it.
 
-  python3 personal.py            show what is in use
-  python3 personal.py --export   write a personalised copy to a temporary folder
+  python3 scripts/personal.py    show what is in use
 """
-import json, os, re, sys, tempfile
+import json
+import os
+import re
+import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 PRIVATE = Path(os.environ.get('DRAWATHON_PRIVATE') or Path.home() / '.doubletake-duo')
 
 # What the repository says, and what each one means. players.json may replace any of them.
@@ -28,12 +32,24 @@ STAND_INS = {
     'duo': 'the Two Artists',    # how the exhibition names the pair
     'duo_th': 'สองศิลปิน',
 }
-TEXT = {'.py', '.js', '.cjs', '.json', '.txt', '.html', '.md', '.command'}
 
 
 def _json(name):
     file = PRIVATE / name
     return json.loads(file.read_text(encoding='utf-8')) if file.is_file() else {}
+
+
+def _known(path, where):
+    """Stop if a private entry points at a file the repository does not have.
+
+    Skipping it quietly would publish the stand-in text in place of yours.
+    """
+    if (ROOT / path).is_file():
+        return
+    moved = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob('*/**/' + Path(path).name)
+                   if p.is_file() and not p.relative_to(ROOT).parts[0].startswith(('.', 'backup-', 'build')))
+    hint = f' The file is now at {moved[0]}.' if len(moved) == 1 else ''
+    raise ValueError(f'{where}: "{path}" is not a file in the repository.{hint}')
 
 
 def players():
@@ -72,7 +88,10 @@ def personalize(text):
 
 def lines():
     """Single lines to swap, by repository path."""
-    return {name: pairs for name, pairs in _json('lines.json').items() if (ROOT / name).is_file()}
+    swaps = _json('lines.json')
+    for path in swaps:
+        _known(path, 'lines.json')
+    return swaps
 
 
 def overrides():
@@ -80,25 +99,29 @@ def overrides():
     folder = PRIVATE / 'private'
     if not folder.is_dir():
         return []
-    return sorted(str(p.relative_to(folder)) for p in folder.rglob('*')
-                  if p.is_file() and not p.name.startswith('.') and (ROOT / p.relative_to(folder)).is_file())
+    paths = sorted(str(p.relative_to(folder)) for p in folder.rglob('*')
+                   if p.is_file() and not p.name.startswith('.') and '__pycache__' not in p.parts)
+    for path in paths:
+        _known(path, str(folder))
+    return paths
 
 
-def source(name):
+def source(path):
     """The text to build from, with your private file or lines and your names applied."""
-    private = PRIVATE / 'private' / name
+    private = PRIVATE / 'private' / path
     if private.is_file():
         return personalize(private.read_text(encoding='utf-8'))
-    text = (ROOT / name).read_text(encoding='utf-8')
-    for here, yours in lines().get(name, {}).items():
+    text = (ROOT / path).read_text(encoding='utf-8')
+    for here, yours in lines().get(path, {}).items():
         # A line that has moved or changed must be noticed, not silently skipped.
         if text.count(here) != 1:
-            raise ValueError(f'lines.json: expected exactly one "{here}" in {name}, found {text.count(here)}.')
+            raise ValueError(f'lines.json: expected exactly one "{here}" in {path}, found {text.count(here)}.')
         text = text.replace(here, yours)
     return personalize(text)
 
 
 def describe():
+    """One line saying whose names and which private files a build will use."""
     names, files, swaps = players(), overrides(), lines()
     if names == STAND_INS and not files and not swaps:
         return f'Players: the stand-ins {names["host"]} and {names["guest"]}. Nothing private applied.'
@@ -107,31 +130,23 @@ def describe():
     if files:
         line += '. Private files: ' + ', '.join(files)
     if swaps:
-        line += '. Private lines: ' + ', '.join(f'{len(pairs)} in {name}' for name, pairs in sorted(swaps.items()))
+        line += '. Private lines: ' + ', '.join(f'{len(pairs)} in {path}' for path, pairs in sorted(swaps.items()))
     return line + '.'
 
 
-def export(dest=None):
-    """Write a runnable copy of the game with your names, lines and private files applied."""
+def stage(files, dest=None):
+    """Write files side by side in one folder, with your names, lines and private files applied.
+
+    files maps the name each file gets in that folder to its path in the repository.
+    The deployed function sees its modules and data this way, as one flat set of names,
+    so local play and the tests run from a staged folder too.
+    """
     dest = Path(dest or tempfile.mkdtemp(prefix='drawathon-'))
-    for path in sorted(ROOT.rglob('*')):
-        rel = path.relative_to(ROOT)
-        if (not path.is_file() or path.suffix not in TEXT or rel.parts[0].startswith(('.', 'backup-'))
-                or '__pycache__' in rel.parts or 'node_modules' in rel.parts):
-            continue
-        out = dest / rel
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(source(str(rel)), encoding='utf-8')
-        out.chmod(path.stat().st_mode & 0o777)
+    dest.mkdir(parents=True, exist_ok=True)
+    for name, path in files.items():
+        (dest / name).write_text(source(path), encoding='utf-8')
     return dest
-
-
-def workdir():
-    """Where to run the game from: this folder, or a personalised copy if anything private applies."""
-    return ROOT if players() == STAND_INS and not overrides() and not lines() else export()
 
 
 if __name__ == '__main__':
     print(describe())
-    if '--export' in sys.argv:
-        print(export())

@@ -1,5 +1,6 @@
-const fs=require('node:fs'),vm=require('node:vm')
-vm.runInNewContext(fs.readFileSync('comedy.js','utf8')+`
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
+const file=(...parts)=>fs.readFileSync(path.join(__dirname,'..',...parts),'utf8')
+vm.runInNewContext(file('web','comedy.js')+`
 const variants=new Set()
 for(let v=0;v<5;v++)for(let c=0;c<12;c++)
  for(const line of localLines(1,c,v)){
@@ -19,7 +20,7 @@ console.log('Verified 600 Thai combinations and drawing events')
 `,{assert:require('node:assert'),console})
 // Drive four guesser rounds per player on a synthetic clock with no provider.
 // A missed network deadline must still yield unique text and working reactions.
-vm.runInNewContext(fs.readFileSync('comedy.js','utf8').replace('/*reserve*/{}',fs.readFileSync('reserve.json','utf8'))+`
+vm.runInNewContext(file('web','comedy.js').replace('/*reserve*/{}',file('content','reserve.json'))+`
 let now=0,ink=[],state,dom,tick,notes
 const performance={now:()=>now},document={hidden:false},el=k=>dom[k],cat=()=>'',localStorage={getItem(){},setItem(){}}
 const setInterval=fn=>{tick=fn},clearInterval=()=>{},clearTimeout=()=>{}

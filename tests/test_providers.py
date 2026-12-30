@@ -1,4 +1,5 @@
 """Run without network access or credentials."""
+import harness  # builds the game into a temporary folder and runs this test from there
 import json,providers as p
 from unittest.mock import patch
 opts=(1,2,9,[1,2])

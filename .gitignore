@@ -5,8 +5,9 @@ __pycache__/
 node_modules/
 
 # Build products. They contain whatever names and private files were applied at build time.
+build/
 Drawathon.json
-fastwords/FastWords.json
+FastWords.json
 
 # Local safety copies and working notes that are not part of the game
 backup-*/

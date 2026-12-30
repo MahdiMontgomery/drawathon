@@ -2,8 +2,7 @@
 """Optional key setup. Kept separate from the live game and its browser."""
 import getpass,json,subprocess,os,sys,shutil
 from pathlib import Path
-os.chdir(Path(__file__).resolve().parent)
-sys.path.insert(0,os.getcwd())
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'server'))
 from providers import LANGFUSE_HOSTS
 def secret(label):
  value=getpass.getpass(label+' (hidden) ').strip()

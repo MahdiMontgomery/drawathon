@@ -12,15 +12,15 @@ A bare test of one idea for Drawathon: short prompts, typed guesses, and a round
 
 ## Run it
 
-- **On one computer:** `./Play-Test-Local.command`. It opens the English player's view and prints the link for the Thai player's view.
-- **On AWS:** `./Deploy-Test.command`. It needs the AWS CLI signed in, as described in the main README. It creates a separate stack named `drawathon-fastwords` in us-east-1 and saves both private links to `~/.doubletake-duo/fastwords-links.txt`.
-- **Remove it:** `./Remove-Test.command` deletes the stack and the saved links.
+- **On one computer:** `./experiments/fastwords/play-local.command`. It opens the English player's view and prints the link for the Thai player's view.
+- **On AWS:** `./experiments/fastwords/deploy.command`. It needs the AWS CLI signed in, as described in the [deployment guide](../../docs/deployment.md). It creates a separate stack named `drawathon-fastwords` in us-east-1 and saves both private links to `~/.doubletake-duo/fastwords-links.txt`.
+- **Remove it:** `./experiments/fastwords/remove.command` deletes the stack and the saved links.
 
 The stack is one Lambda function, one HTTP API and one DynamoDB table, all billed per request. The two links are the only login, so share each one only with the player it belongs to.
 
-The player names come from the same place as the main game's. See "Your own names and private content" in the main README.
+The player names come from the same place as the main game's. See [Making it yours](../../docs/customizing.md).
 
 ## Files
 
 - `words.txt` holds the 150 prompts in ten packs. A line is `english;other accepted answers|thai;other accepted answers|romanization|thai-sound`. The first entry of each list is the one shown.
-- `server.py` is the whole game and the answer matcher. `page.html` is the phone page. `test.py` checks both. `build.py` writes `FastWords.json`, the stack template, which is a build product and is not committed.
+- `server.py` is the whole game and the answer matcher. `page.html` is the phone page. `test.py` checks both. `build.py` writes `build/FastWords.json` at the top of the repository, the stack template, which is a build product and is not committed.

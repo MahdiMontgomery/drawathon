@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'), assert=require('node:assert/strict')
-const html=require('node:child_process').execFileSync('python3',['-c','import game;print(game.page)'],{encoding:'utf8'})
+const html=require('node:child_process').execFileSync('python3',['-c','import harness,game;print(game.page)'],{cwd:__dirname,encoding:'utf8'})
 ;(async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true})
  try{

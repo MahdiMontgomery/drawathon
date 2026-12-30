@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Try the Fast Words test on this Mac only. Opens the English player's view and prints the link for the Thai player's view."""
-import os, secrets, sys, webbrowser
+import atexit, os, secrets, shutil, sys, webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 here = os.environ.get('FASTWORDS_DIR')
 if not here:
-    # This folder, or a copy with your own names if you keep any outside the repository.
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    # A copy of this folder with your own names applied, if you keep any outside the repository.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
     import personal
-    here = personal.workdir() / 'fastwords'
+    print(personal.describe())
+    here = personal.stage({name: 'experiments/fastwords/' + name for name in ('server.py', 'page.html', 'words.txt')})
+    atexit.register(shutil.rmtree, here, ignore_errors=True)
 here = Path(here)
 os.chdir(here)
 sys.path.insert(0, str(here))

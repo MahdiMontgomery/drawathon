@@ -1,3 +1,4 @@
+import harness  # builds the game into a temporary folder and runs this test from there
 import os
 os.environ.pop('TABLE',None)
 import game

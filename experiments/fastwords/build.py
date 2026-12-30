@@ -1,11 +1,11 @@
-"""Build FastWords.json, the CloudFormation template for the separate test stack.
+"""Build build/FastWords.json, the CloudFormation template for the separate test stack.
 The page and prompts ride inside the Lambda code, so the stack needs nothing from the live game."""
 from pathlib import Path
 import json,bz2,base64,sys
-here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parent))
+root=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(root/'scripts'))
 import personal
-src=lambda n:personal.source('fastwords/'+n)  # your own names, kept outside the repository
+src=lambda n:personal.source('experiments/fastwords/'+n)  # your own names, kept outside the repository
 print(personal.describe())
 files={n:src(n) for n in ['page.html','words.txt']}
 bundle='FILES='+json.dumps(files,ensure_ascii=False)+'\n'+src('server.py')
@@ -35,8 +35,9 @@ add('Stage','ApiGatewayV2::Stage',ApiId=api,StageName='$default',AutoDeploy=True
 R['Stage']['DependsOn']=['Route','Permission']
 template=dict(AWSTemplateFormatVersion='2010-09-09',Description='Throwaway Fast Words test for Drawathon. Safe to delete.',
               Parameters=dict(KeyA=key,KeyB=key),Resources=R,Outputs=dict(URL=dict(Value={'Fn::GetAtt':['Api','ApiEndpoint']})))
-out=here/'FastWords.json'
+out=root/'build'/'FastWords.json'
+out.parent.mkdir(exist_ok=True)
 out.write_text(json.dumps(template,separators=(',',':'),ensure_ascii=False))
 size=out.stat().st_size
-print('FastWords.json',size,'bytes')
+print('build/FastWords.json',size,'bytes')
 if size>51200:raise ValueError('CloudFormation inline template exceeds 51,200 bytes')

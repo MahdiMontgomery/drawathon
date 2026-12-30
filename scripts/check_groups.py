@@ -1,4 +1,4 @@
-"""Lint groups.txt before building. Run: python3 check-groups.py [file]
+"""Lint content/groups.txt before building. Run: python3 scripts/check_groups.py [file]
 
 Each theme after the Classics heading has 25 hand-written categories:
   =English title|Thai title
@@ -6,14 +6,15 @@ Each theme after the Classics heading has 25 hand-written categories:
 A file that holds a single theme can be checked on its own the same way."""
 import json,re,sys,collections
 from pathlib import Path
-path=Path(sys.argv[1] if len(sys.argv)>1 else 'groups.txt')
+content=Path(__file__).resolve().parent.parent/'content'
+path=Path(sys.argv[1]) if len(sys.argv)>1 else content/'groups.txt'
 text=path.read_text()
 thai=re.compile('[ก-๙]')
 errors=[];warnings=[]
 seen=collections.defaultdict(list)
 # The 750 Classics answers must stay unique alongside the new ones.
-if Path('cards.json').exists():
- for row in json.loads(Path('cards.json').read_text()):
+if (content/'cards.json').exists():
+ for row in json.loads((content/'cards.json').read_text()):
   for target in row.split('|')[1:]:seen[target.lower()].append('classics')
 titles=collections.Counter();themes=[];frames=0;total=0
 for section in ('\n'+text.strip()).split('\n# ')[1:]:
@@ -66,6 +67,6 @@ else:
   if count!=25:errors.append(f'{head}: {count} categories, expected 25')
 for line in warnings:print('note',line)
 for line in errors:print('ERROR',line)
-print(f'{path}: {len(themes)} headings, {sum(c for _,c in themes)} categories, {total} scenes, {len(errors)} errors, {len(warnings)} notes')
+print(f'{path.name}: {len(themes)} headings, {sum(c for _,c in themes)} categories, {total} scenes, {len(errors)} errors, {len(warnings)} notes')
 if total:print(f'Scenes shaped like "...ing a/an/the ...": {frames} of {total} ({100*frames//total}%)')
 sys.exit(1 if errors else 0)

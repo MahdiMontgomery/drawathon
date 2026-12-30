@@ -1,9 +1,10 @@
 """Generate an offline Typhoon reserve from abstract cues, never player drawings."""
 from pathlib import Path
-import json,os,subprocess,time
+import json,subprocess,sys,time
+root=Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(root/'server'))
 from providers import TH_CUES,TH_VOICES,post_json,valid_lines
-os.chdir(Path(__file__).parent)
-out=Path('reserve.json')
+out=root/'content'/'reserve.json'
 bank=json.loads(out.read_text()) if out.exists() else {}
 key=subprocess.check_output(['aws','ssm','get-parameter','--region','us-east-1','--name','/drawathon/typhoon','--with-decryption','--query','Parameter.Value','--output','text']).decode().strip()
 for i,voice in enumerate(TH_VOICES):

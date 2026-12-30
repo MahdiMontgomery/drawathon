@@ -1,7 +1,7 @@
 #!/bin/bash
 # Deploys the Fast Words test to its own stack. The live Drawathon game is not touched.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 export AWS_PAGER="" AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1
 stack=drawathon-fastwords
 aws sts get-caller-identity --query Account --output text >/dev/null
@@ -10,9 +10,9 @@ mkdir -p "$HOME/.doubletake-duo"
 keys="$HOME/.doubletake-duo/fastwords"
 if [ ! -s "$keys" ]; then { openssl rand -hex 16; openssl rand -hex 16; } > "$keys"; fi
 a=$(sed -n 1p "$keys"); b=$(sed -n 2p "$keys")
-python3 test.py >/dev/null
-python3 build.py
-aws cloudformation deploy --template-file FastWords.json --stack-name "$stack" --capabilities CAPABILITY_IAM --parameter-overrides "KeyA=$a" "KeyB=$b" --no-fail-on-empty-changeset
+python3 experiments/fastwords/test.py >/dev/null
+python3 experiments/fastwords/build.py
+aws cloudformation deploy --template-file build/FastWords.json --stack-name "$stack" --capabilities CAPABILITY_IAM --parameter-overrides "KeyA=$a" "KeyB=$b" --no-fail-on-empty-changeset
 url=$(aws cloudformation describe-stacks --stack-name "$stack" --query 'Stacks[0].Outputs[?OutputKey==`URL`].OutputValue' --output text)
 curl -fsS --retry 5 --retry-all-errors "$url/" | grep -i 'Fast Words' >/dev/null
 links="$HOME/.doubletake-duo/fastwords-links.txt"
