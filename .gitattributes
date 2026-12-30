@@ -1,0 +1,4 @@
+# The .command files are double-clickable launchers for macOS. Three of them are Python, not shell.
+scripts/play-local.command                linguist-language=Python
+scripts/connect.command                   linguist-language=Python
+experiments/fastwords/play-local.command  linguist-language=Python
