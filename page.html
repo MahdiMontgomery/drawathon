@@ -1,0 +1,516 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jasper &amp; Praew's Drawathon • วาดไว ทายทัน กับแจสเปอร์และแพรว</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#312446;margin:0;background-color:#fff7e6;background-image:linear-gradient(90deg,#ffb09b20 50%,transparent 50%),linear-gradient(#ffb09b20 50%,transparent 50%);background-size:42px 42px;color:var(--ink);text-align:center;font:700 clamp(16px,1.7vw,20px)/1.35 'Trebuchet MS',Tahoma,sans-serif}
+main{width:min(960px,95%);margin:auto;padding:12px 0 24px}
+#root:not(:has(.sketch)){min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+small{display:block;font-size:.82em;font-weight:600}
+button,input,.box{border:2px solid var(--ink);border-radius:18px;color:inherit;font:inherit;background:#fffdf7;padding:10px 16px}
+button,.box{box-shadow:0 4px var(--ink)}
+button{cursor:pointer;margin:4px;transition:transform .12s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.55}
+button:focus-visible{outline:4px solid #804edb}
+.go{background:#6546c9;color:white;border-radius:40px;padding:13px 26px;box-shadow:0 5px var(--ink);font-size:1.05em}
+.go small{color:#ffedba}
+.mini{font-size:14px;border-radius:30px;padding:7px 13px;box-shadow:0 2px var(--ink)}
+.hero{display:flex;align-items:center;justify-content:center;width:100%;margin:16px 0 24px}
+.cat{width:22%;overflow:visible;flex:none}
+.hero .cat{filter:drop-shadow(0 5px 0 white)}
+.hero h1{margin:0;flex:1;transform:rotate(-3deg);font-family:'Arial Rounded MT Bold','Trebuchet MS',Tahoma,sans-serif;line-height:1.1;font-size:clamp(20px,3.6vw,38px)}
+.hero strong{display:block;color:#ff7092;font:1000 min(10vw,101px)/1.12 'Arial Rounded MT Bold',Arial,sans-serif;letter-spacing:-.075em;-webkit-text-stroke:.052em var(--ink);paint-order:stroke fill;text-shadow:0 .065em var(--ink)}
+.hero strong span{color:#ffca49}
+.hero small{font:700 clamp(15px,2.15vw,22px)/1.3 Tahoma,sans-serif;margin-top:14px}
+.paper{position:relative;width:min(550px,98%);padding:26px 15px 22px;background:#fffef9;border-radius:24px;box-shadow:0 6px var(--ink),0 15px 0 #693d8112}
+.paper:before{content:'♥   ♥   ♥';letter-spacing:5px;position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(3deg);background:#ffc7d9ee;color:#a43c62;padding:4px 20px;font-size:15px}
+h2,p{margin:9px auto}
+.paper p,.muted,#guestTab{font-size:.84em;color:#584568}
+input{width:96%;font-size:16px;border-radius:12px;background:#f6f0ff}
+#problem{color:#a43120}
+nav,.person,.progress{display:flex;align-items:center;justify-content:center;gap:8px}
+nav{justify-content:space-between;font-size:.9em}
+.person .cat{width:47px}
+.wordmark{color:#6741b8;font-size:1.2em;letter-spacing:-.04em}
+.score{padding:5px 12px;background:#ffdc72;border:2px solid;border-radius:30px}
+.progress i{width:28px;height:7px;border-radius:8px;background:#eee6ef}
+.progress .past{background:#8b72ee}.progress .now{background:#f45480}
+canvas{display:block;touch-action:none;cursor:crosshair;aspect-ratio:2;background:white;border:2px dashed #b6a4c7;border-radius:14px}
+.answers{display:grid;max-width:790px}
+.answers button{overflow-wrap:anywhere}
+.result{color:#603caa;margin:8px auto}
+#limit:empty{display:none}
+@media(max-width:650px){
+ .hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px auto 22px}
+ .hero h1{grid-area:1/1/2/3;font-size:6.5vw}
+ .hero strong{font-size:16vw}
+ .hero .cat{width:min(34vw,145px)}
+ .hero .cat:first-child{justify-self:end}
+ .hero .cat:last-child{justify-self:start}
+ .paper{padding:19px 9px 16px}
+ .person .cat{width:34px}
+ nav{font-size:13px;gap:3px}
+ .wordmark{font-size:16px}
+ .score{padding:4px 8px}
+ .person{gap:2px}
+ .sketch .progress{display:none}
+}
+.sketch{margin:12px 0;padding:12px}
+.sketch .big{font-size:1.15em;margin:6px 0}
+.sketch h2{font-size:1.25em;margin:6px auto}
+.sketch small,.sketch .muted{display:inline;margin-left:6px}
+.sketch .answers{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px auto}
+.sketch .answers button{font-size:16px;margin:0;min-height:58px;padding:4px}
+.sketch .answers small{display:block;margin:0}
+.sketch canvas{margin:8px auto;width:min(100%,70vh,750px)}
+.sketch .progress{margin-bottom:4px}
+#timer{position:sticky;top:4px;z-index:2;display:flex;align-items:center;gap:12px;max-width:750px;margin:8px auto;background:#fff5d9;border:2px solid;border-radius:30px;padding:5px 12px;font-variant-numeric:tabular-nums}
+#timer span{flex:1;background:#e1ddd0;border-radius:10px;overflow:hidden}
+#timer i{display:block;height:10px;background:#249670;transform-origin:left}
+#timer.urgent{background:#ffe1d9;color:#ac251c}
+#timer.urgent i{background:#ee4e3f}
+@media(max-width:650px){.sketch .answers{grid-template-columns:repeat(2,minmax(0,1fr))}.sketch .answers button{min-height:46px;font-size:14px}.sketch .muted{display:block;margin:2px auto}.sketch{padding:8px}.sketch .label,.sketch h2{display:inline;font-size:16px;margin-right:5px}}
+#palette{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px auto}
+#palette button{width:38px;height:38px;border-radius:50%;border:2px solid #20213b;box-shadow:0 2px #20213b;padding:0;margin:0}
+#palette button[aria-pressed=true],#eraser[aria-pressed=true]{outline:3px solid #20213b;outline-offset:2px}
+#palette button[aria-pressed=true]::after{content:'✓';color:white;text-shadow:0 1px 3px black}
+.sketch .mini{padding:6px 9px;font-size:14px}
+@media(max-width:650px){
+ #palette{display:grid;grid-template-columns:repeat(5,38px);gap:10px 14px}
+ .sketch .answers{gap:7px;margin:6px auto}
+ .sketch .answers button{padding:2px;line-height:1.2;min-height:44px;box-shadow:0 3px var(--ink)}
+ .sketch .big{margin:2px 0;font-size:16px}
+ .sketch canvas{margin:5px auto}
+ .sketch #timer{margin:4px auto}
+}
+.checks,.rate{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto}
+.checks span{padding:5px 12px;border:2px solid;border-radius:26px;background:#fff0cc}
+.checks .yes{background:#b7f2d4}
+.rate button{background:#ffd4e3;padding:5px;margin:0;width:44px;height:44px;border-radius:50%}
+.rate button:nth-child(even){background:#ffdf8b}
+.rate button:hover{background:#c4f1d8}
+h3{margin:8px auto;font-size:1em}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px auto;width:100%}
+#gallery canvas{width:100%;aspect-ratio:auto;border:2px solid;cursor:default;margin-bottom:5px}
+@media(max-width:650px){.rate{max-width:313px}.rate button{width:40px;height:40px}#gallery{grid-template-columns:1fr}.sketch .answers button{font-size:13px;line-height:1.22;min-height:48px}.sketch .answers small{font-size:12px}}
+#pad{touch-action:auto;cursor:default}
+.sketch:has(#palette) #pad{touch-action:none;cursor:crosshair}
+@media(max-width:650px){
+ .sketch:has(.answers) #pad{width:min(100%,41svh)}
+ .sketch .answers button{line-height:1.14;min-height:46px}
+ .sketch:has(.answers) .big{font-size:14px}
+ .sketch:has(.answers){font-size:14px}
+}
+#banter{display:flex;align-items:center;gap:9px;max-width:650px;height:58px;background:#f0e8ff;border:2px solid var(--ink);border-radius:20px;margin:6px auto;padding:3px 12px 3px 6px;font-size:17px;line-height:1.22}
+#banter .cat{width:44px}
+#banter span{flex:1;overflow-wrap:anywhere}
+#banter[data-beat]{background:#ffebbc}
+@media(max-width:650px){#banter{height:56px;padding:2px 6px;gap:4px;font-size:14px;line-height:1.16;margin:4px auto}#banter .cat{width:32px}}
+#banter{height:80px;padding:3px 8px;line-height:1.18}
+#banter .face{width:58px;flex:none}
+#banter .cat{width:100%;display:block}
+.quip{flex:1;min-width:0;text-align:left}
+.quip b,.quip span{display:block}
+.quip b{color:#734397;font-size:13px;margin-bottom:2px}
+#laugh{font-size:23px;padding:3px;border-radius:50%;width:43px;height:43px;flex:none;box-shadow:0 2px}
+@media(max-width:650px){#banter{font-size:13px;height:86px;padding:3px;gap:4px}#banter .face{width:42px}#laugh{width:36px;height:36px;font-size:19px}.quip b{font-size:11px}}
+#lock,.quipbox{margin:9px auto;color:#623292}
+.quipbox{background:#fff2ce;border-radius:18px;padding:12px;max-width:700px;overflow-wrap:anywhere}
+.picked:disabled{opacity:1;outline:4px solid #684099}
+progress{width:88%;accent-color:#7049b3}
+dialog{width:min(95%,680px);border:3px solid #312446;border-radius:22px;background:#fff7e6;color:#312446;text-align:center}
+dialog canvas{width:100%;display:block}
+dialog::backdrop{background:#31244699}
+#gallery canvas{aspect-ratio:auto;height:auto}
+
+.pond,.award{color:#684099;font-weight:800;text-align:center;margin:8px auto}
+.pond svg{vertical-align:middle}
+#gallery>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:5px;align-content:end}
+#gallery canvas{min-width:0}
+#exhibition{text-align:center}
+#exhibition section{margin:24px auto;font-weight:bold}
+#exhibition canvas{margin:10px auto;height:auto}
+#printWall{display:none}
+@media print{
+ body.printing{display:block;background:white;margin:0;padding:0}
+ body.printing>*:not(#printWall){display:none!important}
+ #printWall{display:block;text-align:center}
+ #printWall section{break-inside:avoid;break-after:page}
+ #printWall section:last-child{break-after:auto}
+ #printWall canvas{width:96%;height:auto;max-height:75vh;object-fit:contain}
+ #printWall button{display:none}
+}
+.ballot{max-width:520px;margin:14px auto 0;border-top:2px dashed #e1d2eb;padding-top:10px}
+.ballot h3{margin:4px auto 6px}
+.decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.deck{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:center;text-align:left;column-gap:8px;margin:0;padding:9px 10px;min-height:68px;background:var(--tone);box-shadow:0 3px var(--ink);border-radius:15px}
+.deck span{grid-row:span 2;font-size:26px}
+.deck b{font-size:16px;line-height:1.2}
+.deck small{font-size:12px;opacity:.8}
+.themeName{color:#684099;margin-top:6px}
+@media(max-width:480px){.deck{padding:7px;column-gap:5px}.deck b{font-size:14px}.deck span{font-size:21px}.decks{gap:8px}}
+</style>
+<dialog id="exhibition"></dialog><dialog id="hall"></dialog><main><div id="problem" role="alert"></div><div id="root"></div></main><script>
+/*cats*/
+/*exhibition*/
+const el=id=>document.getElementById(id),root=el('root'),names=['Jasper','Praew'],colors=['#ffc2c9','#ffe287','#b7e5ff','#bfe9cb','#d5c7ff','#ffca96','#a8e6db','#ffd1e8','#dce99e','#c5d2ff']
+const bi=(a,b)=>a+'<small lang="th">'+b+'</small>',fmt=s=>s.replace(/ *([ก-๙].*)/,'<small>$1</small>'),button=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>'
+const hero=`<header class="hero">${cat(0)}<h1>Jasper &amp; Praew's <strong>Draw<span>athon</span></strong><small lang="th">วาดไว ทายทัน กับแจสเปอร์และแพรว</small></h1>${cat(1)}</header>`
+const paper=body=>hero+'<section class="box paper">'+body+'</section>'
+let [id,token]=location.hash.slice(1).split('.'),state,busy=false,dirty=false,ink=[],fatal=false
+/*comedy*/
+let doodleTimer
+function countdown(){
+ const timer=el('timer')
+ if(!timer)return
+ updatePick();const ms=Math.max(0,state.endsAt-performance.now())
+ timer.classList.toggle('urgent',ms<=5000)
+ timer.querySelector('b').textContent='⏱ 0:'+String(Math.ceil(ms/1000)).padStart(2,'0')
+ timer.querySelector('i').style.transform='scaleX('+Math.min(1,ms/45000)+')'
+ if(ms>0){doodleTimer=setTimeout(countdown,80);return}
+ stopBanter();el('banter')?.remove()
+ document.querySelectorAll('.sketch button').forEach(b=>b.disabled=true)
+ el('pad').style.pointerEvents='none'
+ if(!busy&&!pending)send('poll')
+}
+const lobbyVisit=crypto.randomUUID()
+let events=[],sent=0,frame,queue=Promise.resolve(),ws
+const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+async function request(op,value,nonce=state?.r.nonce,extra={}){
+ const response=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Game':'1'},body:JSON.stringify({op,value,id,token,nonce,...extra}),signal:AbortSignal.timeout(23000)})
+ if(!response.ok)throw Error(response.status)
+ return response.json()
+}
+function logEvent(op,value,nonce){
+ queue=queue.then(async()=>{
+  for(let i=0;i<3;i++){
+   try{await request(op,value,nonce);return}catch{await new Promise(r=>setTimeout(r,300))}
+  }
+ })
+}
+function connect(){
+ if(!'WS_ENDPOINT'||fatal)return
+ ws=new WebSocket('WS_ENDPOINT')
+ ws.onopen=()=>ws.send(JSON.stringify({op:'session.resume',id,token}))
+ ws.onmessage=e=>{if(JSON.parse(e.data).v>(state?.v||0)&&!busy&&!pending&&!dirty)send('poll')}
+ ws.onclose=()=>setTimeout(connect,3000)
+}
+function updatePick(){
+ const box=el('lock')
+ if(!box)return
+ const wait=Math.ceil((state.endsAt-performance.now()-25000)/1000),locked=state.r.locked
+ box.textContent=locked!=null?(state.p?'🔒 ล็อกคำตอบแล้ว ดูต่อให้จบนะ':'🔒 Locked in. Enjoy the rest of the show.'):(wait>0?(state.p?'ทายได้ใน '+wait+' วิ':'Guess in '+wait+'s'):(state.p?'เลือกได้ครั้งเดียว':'Choose once'))
+ document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=wait>0||locked!=null;b.classList.toggle('picked',i===locked)})
+}
+function mark(x,y){
+ if(events.length>=16000)return false
+ events.push([Math.max(events.at(-1)?.[0]||state.r.last,Math.min(45000,Math.round(45000+performance.now()-state.endsAt))),x,y])
+ dirty=true;return true
+}
+async function send(op,value){
+ const fast=op==='pick'
+ if(busy&&!fast||fatal)return
+ if(!fast)busy=true
+ const nonce=state?.r.nonce
+ try{
+ const extra={v:state?.v,unlocked:state?.r.locked==null}
+ if(!state||state.r.mode===-1)extra.visit=lobbyVisit
+ if(op==='ink'){extra.start=sent;value=events.slice(sent,sent+1800)}
+ let s=await request(op,value,nonce,extra);el('problem').textContent=''
+ if(op==='create'){location.replace('#'+s.id+'.'+s.token);return}
+ if(fast&&state?.r.phase==='draw'&&s.r.phase==='draw'){state.r.locked=s.r.locked;updatePick();return}
+ if(s.v&&s.v===state?.v&&s.r.locked!=null){state.r.locked=s.r.locked;updatePick()}
+ if(!s.v||state&&s.v<=state.v)return
+ const keep=state&&state.r.nonce===s.r.nonce&&state.r.phase===s.r.phase
+ if(s.r.deadline)s.endsAt=keep?state.endsAt:performance.now()+s.r.deadline-s.serverTime
+ if(keep&&s.r.phase==='draw'){
+  if(s.r.lead!==s.p){s.r.locked??=state.r.locked;ink=s.r.ink;paint()}
+  else{sent=s.r.count;dirty=events.length>sent}
+  state=s;updatePick();return
+ }
+ if(keep&&s.r.phase==='replay'){state=s;return}
+ state=s;dirty=false;render()
+ if(!keep)window.scrollTo(0,0)
+ }catch(e){
+ if(e.message==='403'){fatal=true;root.innerHTML=hero+bi('This link is invalid or expired. Ask for a new invite.','ลิงก์หมดอายุหรือไม่ถูกต้อง ขอคำเชิญใหม่ได้เลย');return}
+ if(op==='ink')dirty=true
+ el('problem').textContent='Connection interrupted. Check your move and try again. • การเชื่อมต่อขัดข้อง ลองอีกครั้ง'
+ }finally{if(!fast)busy=false}
+}
+function replay(){
+ const start=performance.now()+state.r.replayAt-state.serverTime,clicked=new Set()
+ let index=0,current=-1
+ ink=[]
+ function play(){
+  const r=state.r,t=Math.min(45000,(performance.now()-start)*4.5)
+  while(index<r.events.length&&r.events[index][0]<=t){
+   const [,x,y]=r.events[index++]
+   if(x===-2)ink=[]
+   else if(x===-1){while(ink.length&&ink.pop()[0]){}}
+   else ink.push([x,y])
+  }
+  paint();el('playhead').value=Math.max(0,t)
+  current=r.lines.findLastIndex(l=>l.t<=t)
+  if(current>=0){
+   const l=r.lines[current],btn=el('replayLaugh')
+   el('joke').textContent=l.text
+   btn.disabled=l.likes[state.p]||clicked.has(current)
+   btn.textContent=(btn.disabled?'💛':'😂')+' '+l.likes.filter(Boolean).length
+  }
+  if(t<45000)frame=requestAnimationFrame(play)
+ }
+ el('replayLaugh').onclick=()=>{if(current<0)return;clicked.add(current);logEvent('laugh',current,state.r.nonce);el('replayLaugh').disabled=true}
+ play()
+}
+function historyButtons(){
+ return button(localText('♡ Exhibition','♡ นิทรรศการ'),'exhibition()','mini')+button('🏆 Hall of Shame • หอภาพพัง','openHall()','mini')
+}
+async function openHall(i=0){
+ const h=await request('history'),key=h.matches?.[i]
+ if(!h.counts)return
+ const modal=el('hall'),entry=key?await request('entry',key):null
+ modal.innerHTML=button('×','el(\'hall\').close()','mini')+'<h2>🏆 Hall of Shame • หอภาพพัง</h2>Jasper '+h.counts[0]+' · Praew '+h.counts[1]+' · 🤝 '+h.counts[2]+'<div id="low"></div>'+
+ (i?button('‹','openHall('+(i-1)+')'):'')+(i+1<h.matches.length?button('›','openHall('+(i+1)+')'):'')
+ if(!key)el('low').textContent=localText('Your first match will go here.','เล่นให้จบเกมแรก แล้วมาดูภาพที่นี่นะ')
+ if(entry?.card){
+  el('low').append(new Date(entry.date*1000).toLocaleDateString(),snapshot(entry.card,entry.card.number-1))
+ }
+ if(!state.p){
+  for(const [op,title] of [['forget','Reset cat memory • ลืมมุกเก่า'],['remove','Delete drawing • ลบรูปนี้']]){
+   if(op==='remove'&&!key)continue
+   const b=document.createElement('button');b.className='mini';b.textContent=title
+   b.onclick=async()=>{if(confirm(title+'?')){await request(op,key);modal.close();openHall()}}
+   modal.append(b)
+  }
+ }
+ if(!modal.open)modal.showModal()
+}
+let pending=false
+async function act(op,v){
+ if(pending||fatal)return
+ pending=true
+ const key=state?.r.nonce
+ while(busy&&!(op==='pick'&&state?.r.deadline))await new Promise(resolve=>setTimeout(resolve,50))
+ if(key===state?.r.nonce){
+  if(op==='rate'||op==='retry'){
+   document.querySelectorAll('.sketch button').forEach(btn=>btn.disabled=true)
+   el('problem').textContent=state.ai&&(op==='retry'||state.r.rated[1-state.p])?'✦ Nova…':'Saving • กำลังบันทึก…'
+  }
+  await send(op,v)
+  if(key===state?.r.nonce&&el('problem').textContent)render()
+ }
+ pending=false
+}
+function matchPicker(label){
+ const {r,p}=state,other=names[1-p],decks=r.decks
+ if(!decks)return readyRow(label)
+ const tile=(d,i)=>'<button type="button" class="deck" style="--tone:'+colors[i]+'" onclick="act(\'vote\','+i+')"><span>'+d.icon+'</span><b>'+escapeText(d.name)+'</b><small>'+d.count+localText(' categories',' หมวด')+'</small></button>'
+ const title=i=>decks[i].icon+' '+escapeText(decks[i].name)
+ if(r.mine==null)return '<div class="ballot"><h3>'+localText('Pick your theme','เลือกธีมของคุณ')+'</h3><small>'+localText('Tap to lock in. Different picks? A coin flip decides.','แตะเพื่อยืนยัน ถ้าเลือกต่างกันจะสุ่มจากสองธีม')+'</small><div class="decks">'+decks.map(tile).join('')+'</div></div>'
+ if(r.winner==null)return '<div class="ballot"><h3>🔒 '+title(r.mine)+'</h3><p>'+localText('Waiting for '+other+' to pick…','รอ'+(p?'แจสเปอร์':'แพรว')+'เลือกธีม…')+'</p></div>'
+ const same=r.votes[0]===r.votes[1]
+ let html='<div class="ballot"><small>'+ (same?localText('♥ You both picked','♥ ใจตรงกันเลย'):localText('🪙 Coin flip winner','🪙 ผลการสุ่ม'))+'</small><h3>'+title(r.winner)+'</h3>'
+ if(!same)html+='<small>Jasper · '+title(r.votes[0])+'<br>Praew · '+title(r.votes[1])+'</small>'
+ if(r.replacement)html+='<p>'+localText('Your reward carries over. Pick a category for '+other+'.','สิทธิ์ของคุณยังอยู่ เลือกหมวดให้อีกฝ่ายวาด')+'</p>'+r.replacement.map((c,i)=>button(fmt(c),"act('replace',"+i+")")).join('')
+ else if(r.waiting)html+='<p>'+localText('Waiting for '+other+' to pick a category…','รออีกฝ่ายเลือกหมวด…')+'</p>'
+ else html+=readyRow(label)
+ return html+'</div>'
+}
+function readyRow(label){
+ const {ready,p}=state
+ const status=names.map((n,i)=>'<span class="'+(ready[i]?'yes':'')+'">'+(ready[i]?'✓ ':'○ ')+n+'</span>').join('')
+ return '<div class="checks">'+status+'</div>'+(ready[p]?bi('Waiting for '+names[1-p]+'…','รออีกคนพร้อม…'):button(label,"act('ready')",'go ready'))
+}
+function judging(r,p){
+ const mine=r.ratings[p]
+ if(!r.rated[p])return '<h3>'+bi('Rate '+names[r.lead]+'’s drawing • 0–10','ให้คะแนนภาพนี้ 0–10 คะแนน')+'</h3><div class="rate">'+Array.from({length:11},(_,i)=>button(i,"act('rate',"+i+")")).join('')+'</div><p class="muted">'+bi('Tap once to lock in your rating.','แตะเพื่อยืนยันคะแนน เปลี่ยนไม่ได้')+'</p>'
+ if(!r.rated[1-p])return '<p>'+bi('Your rating is '+mine+'/10. Waiting for '+names[1-p]+'…','ให้แล้ว '+mine+'/10 รออีกคนให้คะแนน…')+'</p>'
+ if(r.failed)return bi('AI unavailable. Your ratings are saved.','AI ไม่พร้อมใช้งาน บันทึกคะแนนแล้ว')+button('Retry AI • ลองอีกครั้ง',"act('retry')",'go')
+ if(r.judging)return bi('✦ Nova is judging…','AI กำลังให้คะแนน…')
+ let next=''
+ if(r.phase==='category'){
+  next=r.offers?'<h3>'+bi('Choose '+names[r.lead]+'’s next category'+(state.round>6?' · rematch':''),'เลือกหมวดให้อีกฝ่ายวาดครั้งหน้า'+(state.round>6?' ในเกมถัดไป':''))+'</h3>'+r.offers.map((v,i)=>button(fmt(v),"act('category',"+i+")")).join(''):bi('Waiting for a category…','รอเลือกหมวด…')
+ }else if(r.phase==='ready')next=readyRow('Ready for round '+(state.round+1)+' • พร้อมรอบต่อไป')
+ else if(r.phase==='archive')next=bi('Saving the memories…','กำลังเก็บความทรงจำ…')
+ const third=r.aiScore==null?'':'　•　✦ AI '+r.aiScore+'/10'
+ return '<p>Jasper '+r.ratings[0]+'/10　•　Praew '+r.ratings[1]+'/10'+third+'</p><div class="result">'+names[r.lead]+' +'+(r.ratings[0]+r.ratings[1]+(r.aiScore??0))+'</div>'+(r.verdict?'<div class="quipbox">🐱 '+escapeText(r.verdict)+'</div>':'')+next
+}
+function snapshot(card,i){
+ const c=document.createElement('canvas')
+ c.width=960;c.height=845
+ const ctx=c.getContext('2d')
+ ctx.fillStyle=i%2?'#ffe1ea':'#ffedc5';ctx.fillRect(0,0,960,845)
+ ctx.fillStyle='white';ctx.fillRect(30,124,900,450)
+ ctx.save();ctx.translate(30,124);ctx.beginPath();ctx.rect(0,0,900,450);ctx.clip()
+ drawInk(ctx,card.ink)
+ ctx.restore()
+ ctx.textAlign='center'
+ function line(t,y,size,color='#312446'){
+  ctx.fillStyle=color;ctx.font='bold '+size+'px Arial,Tahoma,sans-serif';ctx.fillText(t,480,y,895)
+ }
+ line("Jasper & Praew's Drawathon   •   "+(i+1)+'/8   •   '+card.category,42,25,'#684099')
+ line(card.keyword,95,38)
+ line('✦  '+names[card.artist]+'   +'+(card.ratings[0]+card.ratings[1]+(card.aiScore??0))+' / '+(card.aiScore==null?20:30)+'  ✦',630,34)
+ line('Jasper   '+card.ratings[0]+'/10     ♥     Praew   '+card.ratings[1]+'/10'+(card.aiScore==null?'':'     ✦     AI   '+card.aiScore+'/10'),687,30,'#743252')
+ line(card.correct?'✓ Guessed • ทายถูก':'✗ Missed • ทายผิด',731,23)
+ const caption=card.caption?.[state.p]||''
+ ctx.font='bold 25px Arial,Tahoma,sans-serif'
+ let row='',y=775
+ const parts=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(state.p?'th':'en',{granularity:'word'}).segment(caption)].map(x=>x.segment):Array.from(caption)
+ for(const part of parts){
+  if(y<810&&ctx.measureText(row+part).width>870){line(row,y,25,'#623292');y+=37;row=''}
+  row+=part
+ }
+ line(row,y,25,'#623292')
+ c.setAttribute('aria-label',card.keyword+' • '+names[card.artist]+' • '+card.ratings.join(', ')+(card.aiScore==null?'':' • AI '+card.aiScore))
+ return c
+}
+function download(c,name){
+ c.toBlob(blob=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(blob);a.download='Drawathon-'+name+'.png'
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ },'image/png')
+}
+function saveSheet(){
+ const c=document.createElement('canvas');c.width=1920;c.height=3380
+ const ctx=c.getContext('2d')
+ document.querySelectorAll('#gallery canvas').forEach((item,i)=>ctx.drawImage(item,i%2*960,Math.floor(i/2)*845))
+ download(c,'album')
+}
+function results(){
+ const events=prefs(state.p).events
+ if(state.ai&&events.length&&prefs(state.p).match===state.match){
+  fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Game':'1'},
+    body:JSON.stringify({op:'metrics',value:events,id,token,nonce:state.r.nonce})}).catch(()=>{})
+ }
+ const {score,gallery}=state,winner=score[0]>score[1]?0:1
+ const title=score[0]===score[1]?bi('A tie!','เสมอกัน!'):bi(names[winner]+' wins!',names[winner]+' ชนะ!')
+ root.innerHTML=paper('<h2>🏆 '+title+'</h2><p>Jasper '+score[0]+'　•　Praew '+score[1]+'</p>'+'<p>🔥 Best streak • ทายถูกติดกัน　'+state.best.join(' / ')+'</p>'+(state.record?'<p>All time • สถิติรวม　Jasper '+state.record[0]+' · Praew '+state.record[1]+' · 🤝 '+state.record[2]+'</p>':'')+historyButtons()+button('Save all 8 • บันทึกภาพรวม','saveSheet()','go')+'<p>'+bi('Save your drawings before you both start again.','บันทึกภาพก่อนเริ่มเกมใหม่')+'</p>')+'<div id="gallery"></div><section class="box">'+matchPicker('Ready for a rematch • พร้อมเล่นอีกครั้ง')+'</section>'
+ gallery.forEach((card,i)=>{
+  const wrap=document.createElement('div'),c=snapshot(card,i),btn=document.createElement('button')
+  btn.className='mini';btn.textContent='↓ PNG '+(i+1)+' • บันทึกภาพ'
+  btn.onclick=()=>download(c,(i+1)+'-'+names[card.artist])
+  wrap.append(c,btn);el('gallery').append(wrap)
+ })
+ el('gallery').before(Object.assign(document.createElement('p'),{textContent:localText('♡ Favorites stay on this browser only, visible to anyone using it.','♡ รูปโปรดอยู่ในเบราว์เซอร์นี้เท่านั้น ใครใช้เครื่องนี้ก็เห็นได้')}))
+ if(state.postcard){
+  const note=document.createElement('p')
+  note.className='award';note.textContent='🌷 '+state.postcard
+  el('gallery').after(note)
+ }
+ mountPrints()
+}
+
+function render(){
+ stopBanter();clearTimeout(doodleTimer);cancelAnimationFrame(frame)
+ const {p,score,joined,guest,r,round,total}=state,lead=p===r.lead
+ if(!joined){
+  root.innerHTML=paper('<h2>'+bi('Invite Praew','ชวนแพรวมาเล่น')+'</h2><p>'+bi('Share this invite. Keep your address bar private.','ส่งลิงก์ด้านล่างให้อีกคน เก็บลิงก์ในแถบที่อยู่ไว้ส่วนตัว')+'</p><input id="invite" aria-label="Invite" readonly onclick="this.select()"><p>'+button('Copy invite • คัดลอกลิงก์','copyLink()','go')+'</p><a id="guestTab" target="_blank" rel="noopener">Open Praew’s view • เปิดในแท็บใหม่</a><p>Waiting for Praew… • รอแพรว</p>'+historyButtons())
+  el('invite').value=location.origin+location.pathname+'#'+id+'.'+guest
+  el('guestTab').href=el('invite').value
+  return
+ }
+ if(r.mode===-2){results();return}
+ if(r.mode===-1){
+  root.innerHTML=paper(pond()+historyButtons()+matchPicker('Ready • พร้อมแล้ว'))
+  return
+ }
+ let html='<nav><span class="person">'+cat(0)+'Jasper '+score[0]+'</span><b class="wordmark">Drawathon</b><span class="person">'+score[1]+' Praew'+cat(1)+'</span></nav>'
+ html+='<section class="box sketch"><div class="progress">'+Array.from({length:total},(_,i)=>'<i class="'+(i+1<round?'past':i+1===round?'now':'')+'"></i>').join('')+'</div><div class="label">Round • รอบที่ '+round+' / '+total+'</div>'
+ if(r.phase==='prep'){root.innerHTML=paper('<h2>'+bi('The cats are editing your replay…','แมวกำลังตัดต่อภาพย้อนหลัง…')+'</h2>');return}
+ if(r.phase==='replay'){
+  root.innerHTML=html+'<h2>🎬 Instant replay • ดูย้อนหลัง</h2><canvas width="900" height="450" id="pad"></canvas><progress id="playhead" max="45000"></progress><div class="quipbox">🐱 <span id="joke">…</span> <button id="replayLaugh" disabled>😂</button></div></section>'
+  replay();return
+ }
+ if(!r.done)html+='<div id="timer" role="timer"><b></b><span><i></i></span></div>'
+ html+='<small class="themeName">'+escapeText(r.group||'')+'</small><div class="big">'+fmt(r.prompt)+'</div>'
+ if(r.done){
+  const verdict=r.timedOut?'Time’s up • หมดเวลา':r.guess===r.key?'♥ You got it! • ทายถูกแล้ว':'So close! • เกือบแล้ว'
+  html+='<div class="result">'+verdict+'</div>'
+ }else html+=lead?'<h2>Draw • วาด　'+fmt(r.opts[r.key])+'</h2>':'<div id="banter" role="status" lang="'+(p?'th':'en')+'"><div class="face">'+cat(p)+'</div><div class="quip"><b></b><span>'+(p?'ทายซิ แจสเปอร์วาดอะไร?':'What’s Praew drawing?')+'</span></div><button id="laugh" disabled aria-label="'+(p?'ชอบมุกนี้':'Laugh at this joke')+'">😂</button></div>'
+ html+='<canvas width="900" height="450" id="pad"></canvas>'
+ if(r.done){
+  html+='<h2 class="answer">✓ '+fmt(r.opts[r.key])+'</h2>'
+  if(!r.timedOut&&r.guess!==r.key)html+='<p>'+names[1-r.lead]+' guessed • คำที่ทาย　'+fmt(r.opts[r.guess])+'</p>'
+  const [en,th,roman,sound]=r.word
+  html+='<div class="quipbox">🐱 '+escapeText(r.reveal)+'</div>'
+  if(r.aside)html+='<p class="award">🐾 '+escapeText(r.aside)+'</p>'
+  html+=judging(r,p)
+  html+='<p>🐾 '+(p?'ท่องไว้ก่อน แมวจะสุ่มถามนะ':'Say it with me, human!')+'</p><p>'+ (p?en+' · '+sound+' · '+th:th+' · '+roman+' · '+en)+'</p>'
+ }else if(lead)html+=paletteControls()+button('Clear • ล้าง','clearPad()','mini')+'<p id="limit"></p>'
+ else html+='<div id="lock"></div><div class="answers">'+r.opts.map((s,i)=>'<button class="opt" style="background:'+colors[i]+'" onclick="act(\'pick\','+i+')">'+fmt(s)+'</button>').join('')+'</div>'
+ root.innerHTML=html+'</section>'
+ if(!lead&&!r.done)startBanter()
+ {ink=r.ink;paint();if(r.deadline&&!r.done)countdown();if(lead&&!r.done){sent=r.count;events=new Array(sent);let c=el('pad');function point(e){if(performance.now()>=state.endsAt)return;if(ink.length>=3000){el('limit').textContent='Canvas full • พื้นที่เต็ม';return}let b=c.getBoundingClientRect(),clip=x=>Math.min(1000,Math.max(1,Math.round(x*1000)));const x=clip((e.clientX-b.left)/b.width),y=clip((e.clientY-b.top)/b.height);if(mark(x,y))ink.push([x,y]);paint()}
+ c.onpointerup=()=>{if(dirty&&!busy&&!pending){dirty=false;send('ink',ink)}}
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);if(ink.length>=2999){el('limit').textContent='Canvas full • พื้นที่เต็ม';return}if(mark(0,pen))ink.push([0,pen]);point(e)};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))point(e)}}}
+}
+function clearPad(){if(!mark(-2,0))return;ink=[];dirty=true;el('limit').textContent='';paint()}
+// Zero x is a stroke boundary. Its second value is the pen index.
+const pens=['#22233c','#e32e39','#ff851d','#f6c911','#15974c','#00a6a6','#2664e8','#8e44ce','#f34d98','#915333','#ffffff']
+const penNames=['Ink หมึก','Red แดง','Orange ส้ม','Yellow เหลือง','Green เขียว','Teal เขียวอมฟ้า','Blue น้ำเงิน','Purple ม่วง','Pink ชมพู','Brown น้ำตาล']
+let pen=0
+function paletteControls(){
+ pen=0
+ return '<div id="palette" role="group" aria-label="Pen colors สีปากกา">'+penNames.map((name,i)=>
+  '<button title="'+name+'" aria-label="'+name+'" aria-pressed="'+(pen===i)+'" style="background:'+pens[i]+'" onclick="choosePen('+i+')"></button>').join('')+
+  '</div><button id="eraser" class="mini" aria-pressed="false" onclick="choosePen(10)">Eraser ยางลบ</button>'+
+  button('Undo ย้อนกลับ','undoStroke()','mini')
+}
+function choosePen(i){
+ pen=i
+ document.querySelectorAll('#palette button, #eraser').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+function undoStroke(){
+ if(!ink.length||!mark(-1,0))return
+ while(ink.length&&ink.pop()[0]!==0){}
+ el('limit').textContent=''
+ dirty=true;paint()
+}
+function paint(){
+ const ctx=el('pad').getContext('2d')
+ ctx.clearRect(0,0,900,450)
+ drawInk(ctx,ink)
+}
+function drawInk(ctx,ink){
+ ctx.lineJoin=ctx.lineCap='round'
+ ctx.beginPath();ctx.strokeStyle=pens[0];ctx.lineWidth=7
+ let start=true
+ for(const [x,y] of ink){
+  if(x===0){
+   ctx.stroke();ctx.beginPath()
+   ctx.strokeStyle=pens[y]||pens[0]
+   ctx.lineWidth=y===10?32:7
+   start=true;continue
+  }
+  if(start)ctx.moveTo(x*.9,y*.45)
+  ctx.lineTo(x*.9,y*.45);start=false
+ }
+ ctx.stroke()
+}
+async function copyLink(){let input=el('invite');input.select();try{await navigator.clipboard.writeText(input.value);input.nextElementSibling.textContent='✓ Copied • คัดลอกแล้ว'}catch{input.focus();input.select()}}
+// Retire beta reaction history. Keep every print from games after the reset.
+async function clearPlaytest(){
+ for(const p of [0,1]){
+  try{localStorage.removeItem('drawathon.cats.v2.'+p)}catch{}
+ }
+ const cutoff=1798448547
+ await studioStore('readwrite',store=>{
+  const cursor=store.openCursor()
+  cursor.onsuccess=()=>{
+   const row=cursor.result
+   if(!row)return
+   if((row.value.date||0)<=cutoff)row.delete()
+   row.continue()
+  }
+  return cursor
+ })
+}
+clearPlaytest().catch(()=>{})
+onhashchange=()=>location.reload()
+if(id==='host')root.innerHTML=paper(button('Create room • สร้างห้อง',"act('create')",'go'))
+else if(token){root.innerHTML=hero+'Connecting… • กำลังเชื่อมต่อ';connect();async function sync(){if(!busy&&!pending&&!fatal&&!document.hidden){if(dirty&&performance.now()<state.endsAt){dirty=false;await send('ink',ink)}else await send(!state?'join':'poll')}if(!fatal)setTimeout(sync,state?.r.mode===3&&!state.r.done?(dirty?170:330):state?.joined?500:1400)}sync()}
+else root.innerHTML=paper(bi('Private game','เกมส่วนตัว'))
+</script></html>

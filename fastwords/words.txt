@@ -1,0 +1,160 @@
+# Body & bathroom|ร่างกายกับห้องน้ำ
+fart;farting;farts;toot|ตด;ผายลม|tòt|ฟาร์ต
+butt;bum;ass;booty;bottom;buttocks;butts|ก้น;ตูด;บั้นท้าย|kôn|บัตต์
+toilet;wc;loo;commode|ชักโครก;ส้วม;โถส้วม|chák-khrôok|ทอยเลต
+toilet paper;tp;toilet roll;tissue|ทิชชู่;ทิชชู;กระดาษชำระ;กระดาษทิชชู่|thít-chûu|ทอยเลตเปเปอร์
+bum gun;bidet;bidet sprayer;butt sprayer;bum sprayer|สายฉีดก้น;สายฉีดชำระ;สายชำระ;ที่ฉีดก้น;สายฉีดตูด|sǎai-chìit-kôn|บัมกัน
+nipple;nipples;nip|หัวนม|hǔa-nom|นิปเปิล
+belly button;navel;bellybutton|สะดือ|sà-due|เบลลีบัตเทิน
+armpit;armpits;underarm|รักแร้;จั๊กแร้;จักแร้|rák-ráe|อาร์มพิต
+booger;boogers;snot;bogey|ขี้มูก;น้ำมูก|khîi-mûuk|บูเกอร์
+drool;drooling;saliva;slobber;spit|น้ำลาย;น้ำลายไหล;น้ำลายยืด|nám-laai|ดรูล
+hickey;hickie;love bite;kiss mark|รอยจูบ;รอยดูด;รอยจุ๊บ|roi-jùup|ฮิกกี
+chest hair;hairy chest|ขนหน้าอก;ขนอก|khǒn-nâa-òk|เชสต์แฮร์
+pimple;pimples;zit;acne|สิว|sǐu|พิมเพิล
+toenail;toenails;toe nail|เล็บเท้า;เล็บตีน|lép-tháao|โทเนล
+mustache;moustache|หนวด|nùat|มัสแทช
+# Food|ของกิน
+durian|ทุเรียน|thú-rian|ดูเรียน
+sticky rice;glutinous rice|ข้าวเหนียว|khâao-nǐao|สติกกีไรซ์
+papaya salad;som tam;somtam;som tum|ส้มตำ;ตำส้ม;ตำบักหุ่ง|sôm-tam|พะพายาแซลัด
+chili;chilli;chile;chilies;chili pepper|พริก;พริกขี้หนู|phrík|ชิลี
+fried egg;fried eggs;sunny side up|ไข่ดาว|khài-daao|ฟรายด์เอก
+noodles;noodle;noodle soup|ก๋วยเตี๋ยว;เตี๋ยว;บะหมี่;เส้น|kǔai-tǐao|นูเดิลส์
+meatball;meatballs;meat ball|ลูกชิ้น|lûuk-chín|มีตบอล
+fish sauce|น้ำปลา|nám-plaa|ฟิชซอส
+sausage;sausages;hot dog;wiener|ไส้กรอก;ฮอตดอก|sâi-kràwk|ซอสเซจ
+pizza|พิซซ่า;พิซซา|phít-sâa|พิซซา
+chopsticks;chopstick|ตะเกียบ|tà-kìap|ช็อปสติกส์
+watermelon;water melon|แตงโม|taeng-moo|วอเทอร์เมลอน
+banana;bananas|กล้วย;กล้วยหอม|klûai|บะแนนนา
+bubble tea;boba;boba tea;milk tea;pearl milk tea|ชานมไข่มุก;ชานม;ชาไข่มุก|chaa-nom-khài-múk|บับเบิลที
+mortar;mortar and pestle;pestle|ครก;ครกกับสาก;สากกะเบือ|khrók|มอร์เทอร์
+# Thai life|ชีวิตแบบไทย ๆ
+tuk-tuk;tuktuk;auto rickshaw|ตุ๊กตุ๊ก;รถตุ๊กตุ๊ก|túk-túk|ตุ๊กตุ๊ก
+elephant pants;elephant trousers|กางเกงช้าง|kaang-keeng-cháang|เอลละเฟินท์แพนต์ส
+wai;thai greeting|ไหว้;ยกมือไหว้;สวัสดี|wâi|ไหว้
+water gun;squirt gun;water pistol;super soaker|ปืนฉีดน้ำ|puen-chìit-náam|วอเทอร์กัน
+spirit house|ศาลพระภูมิ;ศาลเจ้าที่;ศาลตายาย|sǎan-phrá-phuum|สปิริตเฮาส์
+red soda;red drink;red fanta;strawberry soda|น้ำแดง|nám-daeng|เรดโซดา
+flip-flops;flipflops;sandals;slippers|รองเท้าแตะ;แตะ;รองเท้าฟองน้ำ|rawng-tháao-tè|ฟลิปฟลอปส์
+mosquito;mosquitoes;mozzie|ยุง|yung|มอสคีโท
+gecko;tokay;tokay gecko;lizard|ตุ๊กแก;จิ้งจก|túk-kae|เก็กโก
+motorbike taxi;motorcycle taxi;moto taxi;bike taxi|วินมอเตอร์ไซค์;วิน;พี่วิน;มอเตอร์ไซค์รับจ้าง|win-maw-toe-sai|มอเตอร์ไบก์แท็กซี
+plastic stool;stool;plastic chair|เก้าอี้พลาสติก;เก้าอี้|kâo-îi-pláat-sà-tìk|พลาสติกสตูล
+garland;flower garland;lei|พวงมาลัย;มาลัย|phuang-maa-lai|การ์แลนด์
+inhaler;nasal inhaler;menthol inhaler|ยาดม|yaa-dom|อินเฮเลอร์
+lottery ticket;lottery;lotto;lottery tickets|ลอตเตอรี่;ล็อตเตอรี่;หวย;สลากกินแบ่ง|láwt-toe-rîi|ลอตเทอรีทิกเก็ต
+sticky rice basket;rice basket|กระติ๊บ;กระติบ;กระติ๊บข้าวเหนียว;กระติบข้าว|krà-típ|สติกกีไรซ์บาสเก็ต
+# Animals|สัตว์
+elephant;elephants|ช้าง|cháang|เอลละเฟินท์
+monkey;monkeys;ape|ลิง|ling|มังกี
+sloth|สลอธ;สล็อธ;สลอท;ตัวสลอธ|sà-làwt|สลอธ
+octopus;squid|หมึกยักษ์;ปลาหมึก;หมึก|mùek-yák|อ็อกโทพัส
+pigeon;pigeons;dove|นกพิราบ;พิราบ|nók-phí-râap|พิเจิน
+cockroach;cockroaches;roach|แมลงสาบ;แมงสาบ|má-laeng-sàap|ค็อกโรช
+crab;crabs|ปู|puu|แครบ
+jellyfish;jelly fish|แมงกะพรุน;กะพรุน|maeng-kà-phrun|เจลลีฟิช
+giraffe|ยีราฟ|yii-ráap|จิราฟ
+skunk|สกังก์;สกั๊งค์;สกั๊ง;ตัวสกังก์|sà-káng|สกังก์
+buffalo;water buffalo|ควาย;กระบือ|khwaai|บัฟฟาโล
+rooster;chicken;cock;hen|ไก่;ไก่โต้ง;ไก่ตัวผู้;ไก่ชน|kài|รูสเตอร์
+snail;snails;slug|หอยทาก;ทาก|hǎwy-thâak|สเนล
+porcupine;hedgehog|เม่น;เม่นแคระ|mên|พอร์คิวไพน์
+monitor lizard;water monitor;monitor|ตัวเงินตัวทอง;เหี้ย;ตัวเหี้ย;ตะกวด|tua-ngoen-tua-thawng|มอนิเตอร์ลิเซิร์ด
+# Love & dating|ความรัก
+kiss;kissing;kisses;smooch|จูบ;จุ๊บ;หอม|jùup|คิส
+handcuffs;handcuff;cuffs|กุญแจมือ|kun-jae-mue|แฮนด์คัฟส์
+condom;condoms;rubber|ถุงยาง;ถุงยางอนามัย|thǔng-yaang|คอนดอม
+bra;bras;brassiere|เสื้อใน;เสื้อชั้นใน;ยกทรง;บรา|sûea-nai|บรา
+wedding ring;ring;engagement ring|แหวนแต่งงาน;แหวน;แหวนหมั้น|wǎen-tàeng-ngaan|เวดดิงริง
+love letter;letter|จดหมายรัก;จดหมาย|jòt-mǎai-rák|เลิฟเลตเทอร์
+cupid|กามเทพ;คิวปิด|kaam-má-thêep|คิวปิด
+bouquet;flowers;bunch of flowers|ช่อดอกไม้;ดอกไม้|châw-dàwk-mái|บูเค
+blanket thief;blanket hog;blanket stealer|จอมขโมยผ้าห่ม;ขโมยผ้าห่ม;แย่งผ้าห่ม|jawm-khà-mooi-phâa-hòm|แบลงเก็ตธีฟ
+snoring;snore;snores|กรน;นอนกรน|kron|สนอริง
+broken heart;heartbreak;heartbroken|อกหัก;หัวใจสลาย;ใจสลาย|òk-hàk|โบรกเคนฮาร์ต
+mother-in-law;mom in law;mother in law|แม่ยาย;แม่ผัว;แม่สามี|mâe-yaai|มาเธอร์อินลอว์
+lipstick;lip stick|ลิปสติก;ลิป|líp-sà-tìk|ลิปสติก
+thong;thongs;g-string;g string|จีสตริง;กางเกงในจีสตริง;จีสตริงก์|jii-sà-tring|ธอง
+body pillow;bolster;hug pillow|หมอนข้าง|mǎwn-khâang|บอดีพิลโลว์
+# Night out|เที่ยวกลางคืน
+hangover;hungover;hang over|เมาค้าง;แฮงก์;แฮงค์;แฮง|mao-kháang|แฮงโอเวอร์
+karaoke|คาราโอเกะ;ร้องคาราโอเกะ|khaa-raa-oo-kè|แครีโอคี
+beer tower;tower of beer|ทาวเวอร์เบียร์;เบียร์ทาวเวอร์;หอเบียร์|thaao-wôe-bia|เบียร์ทาวเวอร์
+disco ball;mirror ball;glitter ball|ลูกบอลดิสโก้;ดิสโก้บอล;ลูกบอลกระจก|lûuk-bawn-dìt-sà-kôo|ดิสโกบอล
+bouncer;doorman;security|การ์ดหน้าผับ;การ์ด;การ์ดผับ|káat-nâa-phàp|เบาน์เซอร์
+traffic cone;cone;pylon|กรวยจราจร;กรวย|kruai-jà-raa-jawn|แทรฟฟิกโคน
+skinny-dipping;skinny dip;naked swimming|แก้ผ้าเล่นน้ำ;แก้ผ้าว่ายน้ำ|kâe-phâa-lên-náam|สกินนีดิปปิง
+vomit;vomiting;puke;throw up;barf|อ้วก;อาเจียน|ûak|วอมิต
+shot glass;shot;shots|แก้วช็อต;ช็อต|kâeo-chót|ช็อตกลาส
+microphone;mic;mike|ไมค์;ไมโครโฟน|mai|ไมโครโฟน
+tattoo;tattoos;tat|รอยสัก;สัก;แทททู|roi-sàk|แทตทู
+high heels;heels;high heel;stilettos|ส้นสูง;รองเท้าส้นสูง|sôn-sǔung|ไฮฮีลส์
+sunglasses;shades;sunnies|แว่นกันแดด;แว่นดำ|wâen-kan-dàet|ซันกลาสซิส
+ice bucket;bucket of ice|ถังน้ำแข็ง;กระติกน้ำแข็ง|thǎng-nám-khǎeng|ไอซ์บักเก็ต
+taxi;cab;taxi cab|แท็กซี่;รถแท็กซี่|tháek-sîi|แท็กซี
+# Spooky|ผี ๆ สาง ๆ
+ghost;ghosts;spirit|ผี;วิญญาณ|phǐi|โกสต์
+vampire;dracula|แวมไพร์;ผีดูดเลือด;แดรกคูลา|waem-phai|แวมไพร์
+mummy|มัมมี่;มัมมี|mam-mîi|มัมมี
+skeleton;bones|โครงกระดูก;กระดูก|khroong-krà-dùuk|สเกเลตัน
+coffin;casket|โลงศพ;โลง;หีบศพ|loong-sòp|คอฟฟิน
+witch|แม่มด|mâe-mót|วิตช์
+zombie;zombies|ซอมบี้;ผีดิบ|sawm-bîi|ซอมบี
+floating head ghost;krasue;floating head|กระสือ;ผีกระสือ|krà-sǔe|กระสือ
+pumpkin;jack-o'-lantern;jack o lantern|ฟักทอง|fák-thawng|พัมป์คิน
+bat;bats|ค้างคาว|kháang-khaao|แบต
+spider web;spiderweb;cobweb;web|ใยแมงมุม;หยากไย่;ใย|yai-maeng-mum|สไปเดอร์เว็บ
+werewolf;wolfman;wolf man|มนุษย์หมาป่า;หมาป่า|má-nút-mǎa-pàa|แวร์วูล์ฟ
+fortune teller;fortuneteller;psychic|หมอดู;แม่หมอ|mǎw-duu|ฟอร์จูนเทลเลอร์
+broom;broomstick|ไม้กวาด|mái-kwàat|บรูม
+scarecrow|หุ่นไล่กา|hùn-lâi-kaa|สแกร์โครว์
+# Travel|เดินทาง
+suitcase;luggage;baggage;bag|กระเป๋าเดินทาง;กระเป๋า|krà-pǎo-doen-thaang|ซูตเคส
+passport|พาสปอร์ต;หนังสือเดินทาง|pháat-sà-pàwt|พาสปอร์ต
+sunburn;sunburnt;sunburned;sun burn|ผิวไหม้แดด;ไหม้แดด;ผิวไหม้;โดนแดดเผา|phǐu-mâi-dàet|ซันเบิร์น
+airplane;plane;aeroplane;jet|เครื่องบิน|khrûeang-bin|แอร์เพลน
+selfie stick;selfie|ไม้เซลฟี่;ไม้เซลฟี;เซลฟี่|mái-sen-fîi|เซลฟีสติก
+snowman;snow man|ตุ๊กตาหิมะ;สโนว์แมน|túk-kà-taa-hì-má|สโนว์แมน
+hammock|เปลญวน;เปล|plee-yuan|แฮมม็อก
+coconut;coconuts|มะพร้าว;ลูกมะพร้าว|má-phráao|โคโคนัท
+longtail boat;long tail boat;boat|เรือหางยาว;เรือ|ruea-hǎang-yaao|ลองเทลโบต
+backpack;back pack;rucksack|เป้;กระเป๋าเป้;เป้สะพายหลัง|pêe|แบ็กแพ็ก
+map|แผนที่|phǎen-thîi|แม็ป
+sandcastle;sand castle|ปราสาททราย|praa-sàat-saai|แซนด์คาสเซิล
+neck pillow;travel pillow|หมอนรองคอ|mǎwn-rawng-khaw|เน็กพิลโลว์
+squat toilet;squatting toilet;squatty potty|ส้วมนั่งยอง;ส้วมซึม;ส้วมหลุม|sûam-nâng-yawng|สควอตทอยเลต
+massage;thai massage;massaging|นวด;นวดไทย;นวดแผนไทย|nûat|แมสซาจ
+# Home|ในบ้าน
+rice cooker|หม้อหุงข้าว|mâw-hǔng-khâao|ไรซ์คุกเกอร์
+ceiling fan;fan|พัดลมเพดาน;พัดลม|phát-lom-phee-daan|ซีลิงแฟน
+toothbrush;tooth brush|แปรงสีฟัน|praeng-sǐi-fan|ทูธบรัช
+remote;remote control;tv remote;clicker|รีโมต;รีโมท;รีโมตทีวี|rii-môot|รีโมต
+fridge;refrigerator;freezer|ตู้เย็น|tûu-yen|ฟริดจ์
+robot vacuum;roomba;robot vacuum cleaner;robovac|หุ่นยนต์ดูดฝุ่น;หุ่นดูดฝุ่น;เครื่องดูดฝุ่นหุ่นยนต์|hùn-yon-dùut-fùn|โรบอตแวคคิวม
+pillow;pillows;cushion|หมอน|mǎwn|พิลโลว์
+bathtub;bath tub;bath;tub|อ่างอาบน้ำ;อ่าง|àang-àap-náam|บาธทับ
+clothesline;clothes line;washing line;laundry line|ราวตากผ้า;ราวผ้า|raao-tàak-phâa|โคลธส์ไลน์
+cactus;cacti|กระบองเพชร;แคคตัส;ตะบองเพชร|krà-bawng-phét|แค็กตัส
+frying pan;pan;skillet;wok|กระทะ|krà-thá|ฟรายอิงแพน
+alarm clock;alarm|นาฬิกาปลุก|naa-lí-kaa-plùk|อะลาร์มคล็อก
+washing machine;washer;laundry machine|เครื่องซักผ้า|khrûeang-sák-phâa|วอชชิงแมชีน
+umbrella;parasol|ร่ม|rôm|อัมเบรลลา
+mirror;looking glass|กระจก;กระจกเงา|krà-jòk|มิเรอร์
+# Space & robots|อวกาศกับหุ่นยนต์
+UFO;flying saucer;alien ship|จานบิน;ยูเอฟโอ;ยานต่างดาว|jaan-bin|ยูเอฟโอ
+alien;aliens;extraterrestrial;martian|มนุษย์ต่างดาว;ต่างดาว;เอเลียน|má-nút-tàang-daao|เอเลียน
+rocket;rocket ship;spaceship|จรวด;ยานอวกาศ|jà-rùat|ร็อกเก็ต
+astronaut;spaceman;cosmonaut|นักบินอวกาศ;มนุษย์อวกาศ|nák-bin-à-wá-kàat|แอสโตรนอต
+robot;robots;android|หุ่นยนต์;โรบอต|hùn-yon|โรบอต
+moon;the moon|ดวงจันทร์;พระจันทร์;จันทร์|duang-jan|มูน
+black hole;blackhole|หลุมดำ|lǔm-dam|แบล็กโฮล
+Saturn;ringed planet;planet|ดาวเสาร์;ดาวเคราะห์|daao-sǎo|แซทเทิร์น
+satellite|ดาวเทียม|daao-thiam|แซเทลไลต์
+comet;shooting star;meteor|ดาวหาง;ดาวตก;อุกกาบาต|daao-hǎang|คอเมต
+space helmet;astronaut helmet;helmet|หมวกอวกาศ;หมวกนักบินอวกาศ|mùak-à-wá-kàat|สเปซเฮลเม็ต
+telescope|กล้องโทรทรรศน์;กล้องดูดาว;กล้องส่องดาว|klâwng-thoo-rá-thát|เทเลสโกป
+time machine|เครื่องย้อนเวลา;ไทม์แมชชีน;ไทม์แมชีน|khrûeang-yáwn-wee-laa|ไทม์แมชีน
+laser sword;lightsaber;light saber|ดาบเลเซอร์;ไลต์เซเบอร์;ดาบแสง|dàap-lee-sôe|เลเซอร์ซอร์ด
+space toilet|ส้วมอวกาศ;ห้องน้ำอวกาศ|sûam-à-wá-kàat|สเปซทอยเลต

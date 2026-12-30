@@ -1,0 +1,58 @@
+const {chromium}=require('playwright'), assert=require('node:assert/strict')
+const html=require('node:child_process').execFileSync('python3',['-c','import game;print(game.page)'],{encoding:'utf8'})
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ try{
+ for(const p of [0,1]){
+  const page=await browser.newPage({viewport:{width:p?390:1100,height:860}})
+  page.setDefaultTimeout(3000)
+  page.on('pageerror',err=>console.error(err))
+  await page.route('http://localhost/**',r=>r.fulfill({contentType:'text/html',body:html}))
+  await page.goto('http://localhost/#host')
+  assert.equal(await page.locator('.paper').innerText(),'Create room • สร้างห้อง')
+  await page.evaluate(p=>{
+   state={p,match:'abcdef0123',score:[10,20],best:[1,2],joined:true,r:{mode:-1},ready:[false,false],welcome:'Hello'}
+   render()
+  },p)
+  assert.equal(await page.locator('.pond').count(),1)
+  assert.equal(await page.locator('select').count(),0)
+  assert.equal(await page.getByText(/Jasper draws first|Nova judges|8 rounds|Rate every sketch/).count(),0)
+  assert.equal(await page.getByText(/Share history|Hide history/).count(),0)
+  await page.evaluate(()=>{request=async op=>op==='history'?{counts:[1,2,0],matches:['abc']}:{card:{number:1,category:'Test',keyword:'Turtle เต่า',artist:0,ratings:[8,9],ink:[],caption:['Wow','ว้าว']}}})
+  await page.getByText(/Hall of Shame/).click()
+  await page.waitForSelector('#low canvas')
+  assert.equal(await page.locator('#hall button.mini').count(),p?1:3)
+  await page.evaluate(async()=>{
+   el('hall').close()
+   await studioStore('readwrite',store=>store.put({id:'8e763603598c0438-0'}))
+   localStorage.setItem('drawathon.cats.v2.1','test')
+   localStorage.setItem(keyFor(1),'{}')
+   await studioStore('readwrite',store=>store.put({id:'later-0',date:1798448550}))
+   await clearPlaytest()
+   if(localStorage.getItem('drawathon.cats.v2.1')||!localStorage.getItem(keyFor(1)))throw Error('Wrong reaction history cleared')
+   if(!await studioStore('readonly',store=>store.get('later-0')))throw Error('New print removed')
+   await studioStore('readwrite',store=>store.delete('later-0'))
+   if(await studioStore('readonly',store=>store.get('8e763603598c0438-0')))throw Error('Test favorite persisted')
+  })
+  await page.evaluate(()=>{
+   state.r.mode=-2
+   state.gallery=Array.from({length:8},(_,i)=>({number:i+1,date:1798448550,category:'Test',keyword:'Turtle on wheels เต่าติดล้อ',artist:i%2,ratings:[9,8],ink:[[0,1],[99,2],[200,500]],correct:true,caption:['Wow','ว้าว']}))
+   render()
+  })
+  const first=page.locator('#gallery [aria-pressed]').first()
+  await first.click()
+  await page.waitForSelector('#gallery [aria-pressed=true]')
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.reload()
+  await page.evaluate(async p=>{state={p};await exhibition()},p)
+  assert.equal(await page.locator('#exhibition canvas').count(),1)
+  await page.locator('#exhibition h2').click()
+  await page.evaluate(()=>{window.print=()=>{};printExhibition()})
+  assert((await page.pdf({format:'A4'})).length>10000)
+  await page.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  await page.locator('#exhibition section button').click()
+  await page.waitForSelector('#exhibition canvas',{state:'detached'})
+  console.log('Lobby, gallery, reload, print and removal passed',p)
+ }
+ }finally{await browser.close()}
+})()

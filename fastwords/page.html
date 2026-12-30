@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>Fast Words • Drawathon test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff7ec;color:#23233c;font:16px/1.35 system-ui,-apple-system,"Noto Sans Thai",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:8px 10px 24px}
+header{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#6741b8;padding:2px 2px 6px}
+header b{font-size:16px}
+h2{font-size:22px;margin:6px 0;text-align:center}
+h3{font-size:13px;margin:12px 0 4px;color:#666;font-weight:600}
+.bar{height:8px;background:#e7dcc9;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:#15974c;border-radius:6px}
+.row{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:3px 2px}
+.cvwrap{position:relative;border:2px solid #23233c;border-radius:12px;overflow:hidden;background:#fff}
+canvas{display:block;width:100%;aspect-ratio:2/1;touch-action:none}
+.count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#6741b8;background:rgba(255,247,236,.82)}
+.pal{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.pal button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #999;padding:0;font-size:16px;background:#fff}
+.pal button.on{box-shadow:0 0 0 3px #23233c}
+.pal button.wide{width:auto;border-radius:19px;padding:0 12px;font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.go{display:block;width:100%;padding:14px;margin:12px 0 4px;font-size:20px;font-weight:700;border:0;border-radius:14px;background:#6741b8;color:#fff}
+.go:disabled{background:#b9a9dc}
+.link{background:none;border:0;color:#888;text-decoration:underline;font-size:13px;padding:8px}
+.feed{display:flex;flex-direction:column;gap:5px}
+.feed div{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2d6c2;border-radius:10px;padding:6px 8px;font-size:17px}
+.feed small{color:#888;font-size:13px}
+.feed .close{border-color:#ff851d}
+.feed .yes{border-color:#15974c;background:#eafbf0}
+.feed button{margin-left:auto;border:1px solid #15974c;background:#fff;color:#15974c;border-radius:8px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips span{background:#fff;border:1px solid #e2d6c2;border-radius:14px;padding:2px 9px;font-size:14px;color:#a33}
+.chips span.close{border-color:#ff851d;color:#b55b00}
+.chips button{background:#fff;border:1px solid #cbb9ee;border-radius:14px;padding:6px 12px;font-size:14px}
+.chips button.on{background:#6741b8;color:#fff;border-color:#6741b8}
+.shape{text-align:center;letter-spacing:5px;font-size:20px;color:#999;margin:6px 0 2px;min-height:26px}
+form{display:flex;gap:6px;margin-top:4px}
+input{flex:1;min-width:0;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #23233c;border-radius:12px;background:#fff}
+input.bad{border-color:#e32e39;background:#fff0f0}
+form button{border:0;border-radius:12px;background:#6741b8;color:#fff;font-size:22px;padding:0 18px}
+.slots,.pool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:6px 0}
+.slots span{width:10px}
+.slots button,.pool button{min-width:38px;height:44px;padding:0 6px;font-size:22px;border-radius:9px;border:2px solid #23233c;background:#fff}
+.slots button{border-style:dashed;border-color:#aaa;color:#23233c}
+.slots button.full{border-style:solid;border-color:#23233c;background:#fff4b8}
+.pool button:disabled{opacity:.18}
+.slots.bad button{border-color:#e32e39;background:#fff0f0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.opts button{padding:9px 6px;font-size:17px;border-radius:11px;border:2px solid #23233c;background:#fff;min-height:44px}
+.opts button.struck{opacity:.3;text-decoration:line-through}
+.opts.locked button{opacity:.45}
+.card{background:#fff;border:2px solid #23233c;border-radius:14px;padding:10px;text-align:center;margin:6px 0}
+.card .big{font-size:28px;font-weight:800;line-height:1.2}
+.card .say{color:#666;font-size:15px;margin-top:2px}
+.card .res{font-size:17px;margin-top:6px}
+.fb{text-align:center;min-height:22px;font-size:15px;color:#b55b00}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:4px 6px;text-align:right;border-bottom:1px solid #eadfcd}
+td:first-child,th:first-child{text-align:left}
+.tag{background:#efe7ff;color:#6741b8;border-radius:10px;padding:1px 8px}
+.note{color:#888;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main id="app"><p class="note">Loading…</p></main>
+<script>
+const token=location.hash.slice(1),$=id=>document.getElementById(id),app=$('app');
+const COLORS=['#22233c','#e32e39','#ff851d','#f6c911','#15974c','#2664e8','#8e44ce','#915333','#f34d98','#00a6a6','#ffffff'],ERASER=10;
+const NAMES=[['Jasper','Praew'],['แจสเปอร์','แพรว']];
+const MODE={keys:['⌨ Keyboard','⌨ พิมพ์'],tiles:['🔤 Letter tiles','🔤 เรียงตัวอักษร'],buttons:['🔘 Buttons','🔘 ปุ่มคำตอบ'],rotate:['🔁 Rotate','🔁 สลับไปเรื่อย ๆ']};
+let S=null,P=0,off=0,key='',rid='',ev=[],mine=[],sent=0,sending=false,painted=-1,color=0,pen=false,lastPt=null,slots=[],struck={},lock=0,lastNow=0,timer=0,fbUntil=0;
+const T=(en,th)=>P?th:en,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>Date.now()+off,artist=()=>S&&S.phase==='draw'&&S.p===S.lead;
+
+async function api(body){
+ const r=await fetch('/',{method:'POST',headers:{'content-type':'application/json','x-game':'1'},body:JSON.stringify({token,...body})});
+ if(!r.ok)throw new Error(r.status);
+ return r.json();
+}
+function apply(v){
+ if(!v||v.phase===undefined||v.now<lastNow)return v;
+ lastNow=v.now;S=v;P=v.p;off=v.now-Date.now();document.documentElement.lang=P?'th':'en';
+ if((v.rid||'')!==rid){rid=v.rid||'';ev=[];mine=[];sent=0;painted=-1;slots=[];struck={};pen=false}
+ if(v.ink&&v.ink.length){
+  if(v.p===v.lead&&v.phase==='draw'){if(!mine.length&&!sent){mine=v.ink.slice();sent=mine.length;painted=-1}}
+  else if(v.at===ev.length)ev.push(...v.ink);
+ }
+ render();return v;
+}
+async function poll(){
+ clearTimeout(timer);
+ try{apply(await api({op:'poll',rid,since:artist()?sent:ev.length}))}
+ catch(e){if(!S)app.innerHTML='<p class="note">'+(token?'This link is not valid.':'Open your personal link to play.')+'</p>'}
+ timer=setTimeout(poll,S&&S.phase==='draw'?350:1000);
+}
+const send=body=>api({rid,since:artist()?sent:ev.length,...body}).then(apply).catch(()=>{});
+
+// Drawing. Events are flat pairs: 0,color starts a stroke; -1,0 undoes one; -2,0 clears; anything else is a point.
+function strokes(flat){
+ const out=[];let cur=null;
+ for(let i=0;i<flat.length;i+=2){const x=flat[i],y=flat[i+1];
+  if(x===0){cur={c:y,p:[]};out.push(cur)}else if(x===-1){out.pop();cur=null}else if(x===-2){out.length=0;cur=null}else if(cur)cur.p.push(x,y)}
+ return out;
+}
+function line(ctx,c,p,from){
+ if(p.length<2)return;
+ ctx.strokeStyle=COLORS[c]||COLORS[0];ctx.lineWidth=c===ERASER?46:9;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
+ const i0=Math.max(0,(from||0)-2);ctx.moveTo(p[i0],p[i0+1]);
+ if(p.length-i0===2)ctx.lineTo(p[i0]+.1,p[i0+1]+.1);
+ for(let i=i0+2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
+ ctx.stroke();
+}
+function paint(flat){
+ const cv=$('cv');if(!cv)return;const ctx=cv.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,1000,500);
+ for(const s of strokes(flat))line(ctx,s.c,s.p);
+}
+function pos(e){
+ const r=$('cv').getBoundingClientRect();
+ return [Math.max(1,Math.min(1000,Math.round((e.clientX-r.left)/r.width*1000))),Math.max(0,Math.min(500,Math.round((e.clientY-r.top)/r.height*500)))];
+}
+const canDraw=()=>artist()&&now()>=S.start&&now()<S.deadline&&mine.length<11900;
+function down(e){
+ if(!canDraw())return;e.preventDefault();pen=true;
+ const [x,y]=pos(e);mine.push(0,color,x,y);lastPt=[x,y];
+ line($('cv').getContext('2d'),color,[x,y]);
+ try{$('cv').setPointerCapture(e.pointerId)}catch(_){}
+}
+function move(e){
+ if(!pen||!canDraw())return;e.preventDefault();
+ const [x,y]=pos(e);if(x===lastPt[0]&&y===lastPt[1])return;
+ mine.push(x,y);line($('cv').getContext('2d'),color,[lastPt[0],lastPt[1],x,y]);lastPt=[x,y];
+}
+function up(){pen=false}
+function edit(code){if(!canDraw())return;pen=false;mine.push(code,0);paint(mine)}
+function flush(){
+ if(sending||!artist()||sent>=mine.length)return;
+ sending=true;const start=sent,pts=mine.slice(start,start+2000),r=rid;
+ api({op:'ink',rid:r,start,pts}).then(a=>{if(r!==rid)return;if(a.ok)sent=start+pts.length;else if(typeof a.len==='number')sent=Math.min(a.len,mine.length)}).catch(()=>{}).finally(()=>{sending=false});
+}
+setInterval(flush,200);
+
+// Screens. A screen is rebuilt only when the phase, round or role changes, so typing keeps its focus.
+function render(){
+ const role=S.phase==='draw'?(S.p===S.lead?'A':'G'):'-',k=[S.phase,S.rid||'',role,S.mode||''].join('|');
+ if(k!==key){key=k;build(role)}
+ update(role);
+}
+function head(){return '<header><b>Fast Words</b><span id="score"></span></header>'}
+function build(role){
+ let h=head();
+ if(role==='-'){
+  if(S.phase==='reveal')h+='<div class="card"><div class="big" lang="en">'+esc(S.answer[0])+'</div><div class="big" lang="th">'+esc(S.answer[1])+'</div><div class="say">'+esc(P?S.answer[0]+' · '+S.sound:S.answer[1]+' · '+S.roman)+'</div><div class="res" id="res"></div></div><div class="cvwrap"><canvas id="cv" width="1000" height="500"></canvas></div><div id="feed" class="feed" style="margin-top:6px"></div>';
+  else h+='<h2>'+T('Fast Words test','ทดลองเกมทายคำไว')+'</h2><p class="note">'+T('One draws a short word. The other guesses as fast as they can. A right guess ends the round, and faster scores more for the team.','คนหนึ่งวาดคำสั้น ๆ อีกคนทายให้เร็วที่สุด ทายถูกจบรอบทันที ยิ่งเร็วทีมยิ่งได้แต้มเยอะ')+'</p>';
+  h+='<button class="go" id="go"></button><p class="note" id="wait"></p><h3>'+T('How to guess next round','รอบหน้าทายแบบไหน')+'</h3><div class="chips" id="prefs"></div><h3>'+T('So far, by way of guessing','สถิติแยกตามวิธีทาย')+'</h3><table id="stats"></table><p style="text-align:center"><button class="link" id="reset">'+T('Reset scores','ล้างคะแนน')+'</button></p>';
+ }else{
+  h+='<div class="bar"><i id="tbar"></i></div><div class="row"><span id="tsec"></span><span class="tag">'+MODE[S.mode][P]+'</span></div>';
+  if(role==='A'){
+   h+='<h2>'+T('Draw: ','วาด: ')+esc(S.word)+'</h2><div class="cvwrap"><canvas id="cv" width="1000" height="500"></canvas><div class="count" id="count"></div></div><div class="pal" id="pal">'
+    +[0,1,2,3,4,5,6,7].map(i=>'<button data-c="'+i+'" style="background:'+COLORS[i]+'"></button>').join('')
+    +'<button data-c="'+ERASER+'" class="wide">'+T('Eraser','ยางลบ')+'</button><button data-e="-1" class="wide">'+T('Undo','ย้อน')+'</button><button data-e="-2" class="wide">'+T('Clear','ล้าง')+'</button></div><h3>'
+    +T(NAMES[0][1-P]+'’s guesses. Tap “counts” if one should be right.','คำที่'+NAMES[1][1-P]+'ทายมา ถ้าควรนับว่าถูกให้แตะ “นับ”')+'</h3><div id="feed" class="feed"></div>';
+  }else{
+   h+='<div class="cvwrap"><canvas id="cv" width="1000" height="500"></canvas><div class="count" id="count"></div></div>';
+   // The length hint is for typing only. Next to buttons it would give the answer away.
+   if(S.mode==='keys')h+='<div class="shape" id="shape"></div><form id="f" autocomplete="off"><input id="g" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="'+T('Type your guess','พิมพ์คำตอบ')+'"><button aria-label="Guess">➤</button></form>';
+   if(S.mode==='tiles')h+='<div class="slots" id="slots"></div><div class="pool" id="pool"></div>';
+   if(S.mode==='buttons')h+='<div class="opts" id="opts"></div>';
+   h+='<div class="fb" id="fb"></div><div class="chips" id="tries"></div>';
+  }
+ }
+ app.innerHTML=h;painted=-1;
+ const cv=$('cv');
+ if(role==='A'){
+  cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);
+  for(const n of ['pointerup','pointercancel','pointerleave'])cv.addEventListener(n,up);
+  $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)edit(+b.dataset.e);else{color=+b.dataset.c;palette()}});
+  $('feed').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send({op:'counts',value:+b.dataset.i})});
+  palette();paint(mine);
+ }
+ if(role==='G'){
+  if(S.mode==='keys'){$('f').addEventListener('submit',e=>{e.preventDefault();const g=$('g'),t=g.value.trim();g.value='';g.focus();if(t)guess(t)})}
+  if(S.mode==='tiles'){
+   slots=Array(S.shape.reduce((a,b)=>a+b,0)).fill(-1);
+   $('pool').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||now()<S.start)return;const j=slots.indexOf(-1);if(j<0)return;slots[j]=+b.dataset.i;drawTiles();if(!slots.includes(-1))submitTiles()});
+   $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slots[+b.dataset.j]=-1;drawTiles()});
+   drawTiles();
+  }
+  if(S.mode==='buttons'){
+   $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()<lock||now()<S.start||struck[b.dataset.i])return;const i=b.dataset.i;lock=Date.now()+1500;drawOpts();setTimeout(drawOpts,1550);guess(S.opts[i]).then(v=>{if(v&&v.phase==='draw'){struck[i]=1;drawOpts()}})});
+   drawOpts();
+  }
+ }
+ if(role==='-'){
+  $('go').addEventListener('click',()=>send({op:'ready'}));
+  $('prefs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send({op:'pref',value:b.dataset.m})});
+  $('reset').addEventListener('click',()=>{if(confirm(T('Reset the score and stats?','ล้างคะแนนกับสถิติใช่ไหม')))send({op:'reset'})});
+  if(S.phase==='reveal'){
+   $('feed').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send({op:'counts',value:+b.dataset.i})});
+   paint(S.p===S.lead&&mine.length?mine:ev);
+  }
+ }
+}
+function palette(){for(const b of $('pal').querySelectorAll('[data-c]'))b.classList.toggle('on',+b.dataset.c===color)}
+function guess(text){
+ return api({op:'guess',rid,value:text,since:ev.length}).then(v=>{
+  apply(v);
+  if(v&&v.phase==='draw'&&v.guesses&&v.guesses.length){
+   const g=v.guesses[v.guesses.length-1],fb=$('fb');
+   if(fb){fb.textContent=g.r==='close'?T('So close! Check the spelling.','เกือบแล้ว! ลองเช็กตัวสะกด'):T('Not that. Keep going!','ยังไม่ใช่ ลองอีก!');fbUntil=Date.now()+1800}
+   const inp=$('g');if(inp){inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),350)}
+  }
+  return v;
+ }).catch(()=>{});
+}
+function drawTiles(){
+ let j=0,h='';
+ for(const n of S.shape){for(let q=0;q<n;q++,j++){const i=slots[j];h+='<button data-j="'+j+'" class="'+(i<0?'':'full')+'">'+(i<0?'&nbsp;':esc(S.tiles[i]))+'</button>'}h+='<span></span>'}
+ $('slots').innerHTML=h;
+ $('pool').innerHTML=S.tiles.map((t,i)=>'<button data-i="'+i+'"'+(slots.includes(i)?' disabled':'')+'>'+esc(t)+'</button>').join('');
+}
+function submitTiles(){
+ let j=0;const text=S.shape.map(n=>{let w='';for(let q=0;q<n;q++)w+=S.tiles[slots[j++]];return w}).join(' ');
+ guess(text).then(v=>{if(v&&v.phase==='draw'&&$('slots')){$('slots').classList.add('bad');setTimeout(()=>{if(!$('slots'))return;slots.fill(-1);$('slots').classList.remove('bad');drawTiles()},450)}});
+}
+function drawOpts(){
+ const o=$('opts');if(!o)return;
+ o.classList.toggle('locked',Date.now()<lock);
+ o.innerHTML=S.opts.map((t,i)=>'<button data-i="'+i+'" class="'+(struck[i]?'struck':'')+'">'+esc(t)+'</button>').join('');
+}
+function feed(el,canCount){
+ const g=S.guesses||[];
+ el.innerHTML=g.map((x,i)=>({x,i})).reverse().map(({x,i})=>'<div class="'+(x.r==='yes'?'yes':x.r==='close'?'close':'')+'"><span>'+(x.r==='yes'?'✓ ':'')+esc(x.x)+'</span>'+(x.k?'<small>'+esc(x.k)+'</small>':'')+(canCount&&x.r!=='yes'?'<button data-i="'+i+'">'+T('✓ counts','✓ นับ')+'</button>':'')+'</div>').join('')||'<p class="note">'+T('Nothing yet.','ยังไม่มีคำทาย')+'</p>';
+}
+function update(role){
+ $('score').textContent=T('Team score ','คะแนนทีม ')+S.score;
+ if(role==='A'){const k=JSON.stringify(S.guesses);if($('feed').dataset.k!==k){$('feed').dataset.k=k;feed($('feed'),true)}}
+ if(role==='G'){
+  if(painted!==ev.length){paint(ev);painted=ev.length}
+  if($('shape'))$('shape').textContent=S.shape.map(n=>'●'.repeat(n)).join('  ');
+  const tk=(S.guesses||[]).length;
+  if($('tries').dataset.k!==String(tk)){$('tries').dataset.k=tk;$('tries').innerHTML=(S.guesses||[]).slice(-8).map(x=>'<span class="'+(x.r==='close'?'close':'')+'">'+esc(x.x)+'</span>').join('')}
+ }
+ if(role==='-'){
+  const mineReady=S.ready[P];
+  $('go').textContent=S.phase==='reveal'?T('Next round','รอบต่อไป'):T('Ready','พร้อมแล้ว');$('go').disabled=mineReady;
+  $('wait').textContent=mineReady?T('Waiting for '+NAMES[0][1-P]+'…','รอ'+NAMES[1][1-P]+'…'):S.ready[1-P]?T(NAMES[0][1-P]+' is ready.',NAMES[1][1-P]+'พร้อมแล้ว'):'';
+  // Redraw the chips and table only when they change, so a tap never lands on a button that was just replaced.
+  const pk=S.pref+JSON.stringify(S.stats);
+  if($('prefs').dataset.k!==pk){
+   $('prefs').dataset.k=pk;
+   $('prefs').innerHTML=['rotate','keys','tiles','buttons'].map(m=>'<button data-m="'+m+'" class="'+(S.pref===m?'on':'')+'">'+MODE[m][P]+'</button>').join('');
+   $('stats').innerHTML='<tr><th></th><th>'+T('Rounds','รอบ')+'</th><th>'+T('Solved','ทายถูก')+'</th><th>'+T('Avg. time','เวลาเฉลี่ย')+'</th></tr>'+['keys','tiles','buttons'].map(m=>{const s=S.stats[m];return '<tr><td>'+MODE[m][P]+'</td><td>'+s[0]+'</td><td>'+s[1]+'</td><td>'+(s[1]?(s[2]/s[1]/1000).toFixed(1)+' s':'–')+'</td></tr>'}).join('');
+  }
+  if(S.phase==='reveal'){
+   const e=S.end,who=NAMES[P][1-S.lead];
+   $('res').textContent=e.by==='timeout'?T('Time ran out. No points.','หมดเวลา ไม่ได้แต้ม'):T(who+' got it in '+(e.ms/1000).toFixed(1)+' s. +'+e.pts+' for the team'+(e.by==='counts'?' (counted by the artist)':''),who+'ทายถูกใน '+(e.ms/1000).toFixed(1)+' วิ ทีมได้ +'+e.pts+(e.by==='counts'?' (คนวาดกดนับให้)':''));
+   const k=JSON.stringify(S.guesses)+e.by;
+   if($('feed').dataset.k!==k){$('feed').dataset.k=k;feed($('feed'),S.p===S.lead&&e.by==='timeout')}
+   if(painted!==ev.length&&!(S.p===S.lead&&mine.length)){paint(ev);painted=ev.length}
+  }
+ }
+}
+function frame(){
+ if(S&&S.phase==='draw'&&$('tbar')){
+  const t=now(),left=Math.max(0,S.deadline-Math.max(t,S.start)),wait=S.start-t,c=$('count');
+  $('tbar').style.width=(left/450)+'%';$('tsec').textContent=Math.ceil(left/1000)+' s';
+  if(c){c.style.display=wait>0?'flex':'none';if(wait>0)c.textContent=Math.ceil(wait/1000)}
+  const fb=$('fb');if(fb&&fb.textContent&&Date.now()>fbUntil)fb.textContent='';
+ }
+ requestAnimationFrame(frame);
+}
+poll();frame();
+</script>
+</body>
+</html>
