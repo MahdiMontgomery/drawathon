@@ -3,33 +3,32 @@
 Drawathon is a drawing and guessing game for two people on two phones, one playing in English and one in Thai. The backend is one AWS Lambda function behind two API Gateway endpoints, one DynamoDB table for all state, and Amazon Bedrock for the AI judge and the cats' commentary. There are no servers, queues, buckets or schedulers, and one generated CloudFormation template creates everything. This document follows a request and a round through the code and records the trade-offs. The [README](../README.md) covers the product and how to deploy it.
 
 ```mermaid
-flowchart LR
-    HOST["Host phone: Jasper, English"]
-    GUEST["Guest phone: Praew, Thai"]
+flowchart TB
+    HOST["Host phone"]
+    GUEST["Guest phone"]
     subgraph AWS["AWS account, us-east-1"]
-        HTTPAPI["HTTP API: serves the page, takes every action and poll"]
-        WSAPI["WebSocket API: change notices only"]
-        FN["Lambda function Game: Python 3.13, 512 MB, 20 s timeout"]
-        TABLE["DynamoDB table Rooms: rooms, history, page and prompts"]
-        BEDROCK["Amazon Bedrock: Nova 2 Lite"]
-        SSM["Parameter Store: optional provider keys"]
+        HTTPAPI["HTTP API"]
+        WSAPI["WebSocket API"]
+        FN["Lambda function"]
+        TABLE[("DynamoDB table")]
+        BEDROCK["Amazon Bedrock"]
+        SSM["Parameter Store"]
     end
-    EXT["Optional providers: Typhoon, Langfuse"]
+    EXT["Typhoon, Langfuse"]
 
     HOST -->|"GET page, POST JSON"| HTTPAPI
     GUEST -->|"GET page, POST JSON"| HTTPAPI
-    HOST -->|"session.resume"| WSAPI
-    GUEST -->|"session.resume"| WSAPI
-    WSAPI -->|"state.changed"| HOST
-    WSAPI -->|"state.changed"| GUEST
+    HOST <-.->|"session.resume, state.changed"| WSAPI
+    GUEST <-.->|"session.resume, state.changed"| WSAPI
     HTTPAPI --> FN
-    WSAPI --> FN
-    FN -->|"post to connection"| WSAPI
-    FN -->|"GetItem, PutItem"| TABLE
+    WSAPI <-->|"invoke, post to connection"| FN
+    FN <-->|"GetItem, PutItem"| TABLE
     FN -->|"Converse"| BEDROCK
     FN -->|"GetParameter"| SSM
-    FN -.->|"HTTPS, only if a key is stored"| EXT
+    FN -.->|"HTTPS, only with a stored key"| EXT
 ```
+
+The HTTP API serves the page and takes every action and poll. The WebSocket API carries change notices only. The function runs Python 3.13 with 512 MB and a 20-second timeout, the table holds the rooms, the history, the page and the prompts, Bedrock runs Nova 2 Lite, and Parameter Store holds the optional provider keys.
 
 The server is the six modules in `server/`: `game.py` holds the request handler, the room state machine, storage and the per-player views; `judge.py`, `studio.py` and `providers.py` hold the model calls; `content.py` and `keepsakes.py` build the prompt categories and each round's ten answer choices, mostly from the files in `content/`. The page both players load is in `web/`.
 

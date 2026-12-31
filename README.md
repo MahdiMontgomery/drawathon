@@ -44,7 +44,7 @@ There are 250 categories of ten prompts each, 2,500 in all, every one written in
 ## How it is built
 
 ```mermaid
-flowchart LR
+flowchart TB
     host["Host's phone"]
     guest["Guest's phone"]
     http["HTTP API"]
@@ -54,15 +54,15 @@ flowchart LR
     ai["Amazon Bedrock"]
     extra["Optional providers"]
 
-    host -->|"page and every action"| http
-    guest -->|"page and every action"| http
+    host -->|"actions and polls"| http
+    guest -->|"actions and polls"| http
+    host <-.->|"change notices"| ws
+    guest <-.->|"change notices"| ws
     http --> fn
+    ws <--> fn
     fn <-->|"rooms, history, page, prompts"| db
     fn -->|"judge and commentary"| ai
     fn -.-> extra
-    fn -->|"state changed"| ws
-    ws -.-> host
-    ws -.-> guest
 ```
 
 - **The template is the deployment.** The server is six Python modules with no dependencies beyond the standard library and the AWS SDK that Lambda provides. The build joins them, compresses them and writes them into the CloudFormation template, so there is no bucket, package or pipeline.
